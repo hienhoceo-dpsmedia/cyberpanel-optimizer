@@ -161,13 +161,18 @@ if os.path.exists(os.path.dirname(LOGIN_TEMPLATE_PATH)):
     else:
         print("  -> Warning: login.html content is empty, skipping template replacement.")
 
-# 5. White-Label HTML Templates (Title, Cleaners & CSS Injection)
+# 5. White-Label HTML Templates (Title, Cleaners & Clean Nav)
 print("[5/7] White-labeling HTML templates...")
 TEMPLATES_TO_PATCH = [
     {
         'path': '/usr/local/CyberCP/baseTemplate/templates/baseTemplate/index.html',
         'target': r'<title>.*?</title>',
         'replacement': '<title>{% block title %}DPS Portal{% endblock %}</title>'
+    },
+    {
+        'path': '/usr/local/CyberCP/baseTemplate/templates/baseTemplate/homePage.html',
+        'target': r'',
+        'replacement': ''
     },
     {
         'path': '/usr/local/CyberCP/baseTemplate/templates/baseTemplate/FileManager.html',
@@ -219,14 +224,30 @@ for t in TEMPLATES_TO_PATCH:
                 print(f"  -> Backup created: {os.path.basename(bak_path)}")
 
             # Update Title tag
-            if re.search(t['target'], content, flags=re.IGNORECASE | re.DOTALL):
+            if t['target'] and re.search(t['target'], content, flags=re.IGNORECASE | re.DOTALL):
                 new_content = re.sub(t['target'], t['replacement'], content, flags=re.IGNORECASE | re.DOTALL)
                 if new_content != content:
                     content = new_content
                     modified = True
 
+            # Remove WordPress sidebar menu item from index.html (redirects to /websites/pricing)
+            if 'index.html' in path:
+                wp_menu_pattern = r'<a\s+href="{% url \'ListWPSites\' %}"\s+class="menu-item">.*?</a>\s*'
+                if re.search(wp_menu_pattern, content, flags=re.DOTALL):
+                    content = re.sub(wp_menu_pattern, '<!-- WordPress menu hidden by DPS -->\n', content, flags=re.DOTALL)
+                    modified = True
+                    print("  -> Removed WordPress menu item from index.html")
+
+            # Remove Recent SSH Logs tab button from homePage.html
+            if 'homePage.html' in path:
+                ssh_tab_pattern = r'<button\s+class="activity-tab"[^>]*id="tab-ssh-logs"[^>]*>.*?</button>\s*'
+                if re.search(ssh_tab_pattern, content, flags=re.DOTALL):
+                    content = re.sub(ssh_tab_pattern, '<!-- tab-ssh-logs hidden by DPS -->\n', content, flags=re.DOTALL)
+                    modified = True
+                    print("  -> Removed Recent SSH Logs tab button from homePage.html")
+
             # Inject Title Cleaner script
-            if 'cleanTitle' not in content:
+            if '</head>' in content and 'cleanTitle' not in content:
                 content = content.replace('</head>', TITLE_CLEANER_JS)
                 modified = True
                 print(f"  -> Injected Title Cleaner into {os.path.basename(path)}")

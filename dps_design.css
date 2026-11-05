@@ -110,6 +110,32 @@ html.cp-evergreen:root[data-color-scheme] {
     display: none !important;
 }
 
+/* Hide WordPress menu item (redirects to /websites/pricing upsell) */
+#sidebar a[href*="ListWPSites"],
+#sidebar a[href*="/websites/pricing"],
+#sidebar a[href*="pricing"],
+#sidebar a.menu-item:has(i.fa-wordpress),
+#sidebar a.menu-item:has(i.fab.fa-wordpress) {
+    display: none !important;
+}
+
+/* Hide Recent SSH Logs tab & upsell panel in Activity Board */
+#tab-ssh-logs,
+#ssh-logs,
+button[onclick*="switchTab('ssh-logs'"],
+button[aria-controls="ssh-logs"],
+.activity-tab#tab-ssh-logs,
+.tab-content#ssh-logs {
+    display: none !important;
+}
+
+/* Prevent WordPress insight card from triggering pricing upsell */
+.insight-card[href*="ListWPSites"],
+.insight-card[href*="pricing"] {
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
 /* Hide the Help header section */
 #sidebar .section-header:has(+ a[href^="https://platform.cyberpersons.com/"]) {
     display: none !important;
