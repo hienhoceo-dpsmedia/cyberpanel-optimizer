@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 reference_cyberpanel/
 .pytest_cache/
+.venv/
+cyberpanel/
+home/
+*.log
+preview.html
+cyberpanel.sh

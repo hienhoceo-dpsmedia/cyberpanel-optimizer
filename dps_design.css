@@ -20,162 +20,327 @@ body, html, #main-content, .navbar, .modal-content, .btn, input, select, textare
     background: #32b561;
 }
 
-.notification-shown.ai-scanner-shown .htaccess-feature-banner {
-    display: none !important;
-}
-
-.notification-shown .ai-scanner-banner {
-    display: none !important;
-}
-
-.notification-banner.show {
-    display: none !important;
-}
-
-/* Hide original logo */
-.sidebar-logo .logo-icon img {
-    opacity: 0 !important;
-}
-
-/* Replace with new logo */
-.sidebar-logo .logo-icon {
-    background-image: url('https://dps.media/wp-content/uploads/2023/08/dpsmedia.svg') !important;
-    background-size: contain !important;
-    background-repeat: no-repeat !important;
-    background-position: center !important;
-}
-
-.sidebar-logo .logo-text {
-    display: none !important;
-    flex-direction: column;
-    flex: 1;
-}
-
-.sidebar-logo .logo-icon {
-    width: 100% !important;
-}
-
-#header {
-    display: none !important;
-}
-
-.notification-shown.ai-scanner-shown.htaccess-shown #main-content {
-    padding-top: 30px !important;
-}
-
-.remote-table td {
-    padding: 1rem !important;
-}
-
-/* Hide original login logo */
-img.center-block.text-center.my-20 {
-    display: none !important;
-}
-
-/* Add new logo using CSS background */
-.login-wrapper::before {
-    content: "";
-    display: block;
-    width: 120px;
-    height: 120px;
-    margin: 20px auto;
-    background-image: url("https://dps.media/wp-content/uploads/2023/08/dpsmedia.svg");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-
-/* Hide original CYBERPANEL text */
-h1.text-transform-upr.text-center.panel-body.text-bold {
-    font-size: 0 !important;
-    position: relative;
-}
-
-/* Insert new DPS.MEDIA text */
-h1.text-transform-upr.text-center.panel-body.text-bold::after {
-    content: "DPS.MEDIA";
-    font-size: 38px;
-    font-weight: 600;
-    color: #32b561;
-    letter-spacing: 2px;
-    display: block;
-    text-align: center;
-}
-a.login-changelogs {
-    display: none !important;
-}
-
-.col-login-left * {
-    display: none !important;
-}
-
-.col-login-left {
-    background-image: url("https://dps.media/wp-content/uploads/2025/11/chrome_6AkkKmSNBI.png");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center center;
-}
-
-.overview-section {
-    display: none !important;
-}
-
-.notification-shown.ai-scanner-shown #main-content {
-    padding-top: 40px !important;
-}
-
-/* DPS baseline: an operational panel, not a marketing dashboard. */
-/* `html:root` deliberately outranks the later legacy `:root` token sheet. */
-html:root {
+/* ==========================================================================
+   1. DPS & Evergreen Design Tokens (CyberPanel 3.0 & 2.x)
+   ========================================================================== */
+html:root,
+html.cp-evergreen:root,
+html.cp-evergreen:root[data-color-scheme] {
+    /* DPS Brand Palette */
     --dps-navy: #151577;
+    --dps-navy-hover: #0f0f59;
     --dps-green: #32b561;
     --dps-green-soft: #e8f6ed;
+    --dps-green-hover: #289950;
+
+    /* CyberPanel 3.0 Evergreen Token Mapping */
+    --cp-action: #151577;
+    --cp-action-hover: #0f0f59;
+    --cp-action-text: #ffffff;
+    --accent-color: #151577;
+    --accent-hover: #0f0f59;
+    --accent-bg: #e8f6ed;
+    --accent-soft-bg: #e8f6ed;
+    --accent-light: #e8f6ed;
+    --primary-color: #151577;
+    --primary-hover: #0f0f59;
+    --primary-bg: #e8f6ed;
+    --primary-light: #e8f6ed;
+    --purple-color: #32b561;
+    --purple-bg: #e8f6ed;
+    --purple-border: #c7e8d1;
+    --purple-text: #151577;
+    --focus-ring: #32b561;
+    --cp-selection: #e8f6ed;
+    --cp-selection-text: #151577;
+    --cp-mint: #e8f6ed;
+
+    /* Surface & Neutral Tokens */
     --bg-primary: #f7f9fb;
+    --cp-cream: #f7f9fb;
     --bg-secondary: #ffffff;
-    --bg-muted: #f8faf9;
+    --cp-surface: #ffffff;
     --bg-sidebar: #ffffff;
     --bg-sidebar-item: transparent;
     --bg-hover: #f0f6f2;
+    --bg-muted: #f8faf9;
     --border-color: #e1e8e3;
+    --border-soft: #e1e8e3;
+    --border-light: #e1e8e3;
     --text-primary: #202938;
     --text-secondary: #6b7783;
-    --text-heading: var(--dps-navy);
-    --accent-color: var(--dps-navy);
-    --accent-hover: #0f0f59;
-    --accent-soft-bg: var(--dps-green-soft);
-    --primary-color: var(--dps-navy);
-    --primary-hover: #0f0f59;
-    --purple-color: var(--dps-green);
-    --purple-bg: var(--dps-green-soft);
-    --purple-border: #c7e8d1;
-    --table-head-bg: var(--dps-navy);
+    --text-heading: #151577;
+    --text-dark: #151577;
+    --cp-ink: #202938;
+    --table-head-bg: #151577;
     --table-head-text: #ffffff;
 }
 
-/* Remove the dashboard greeting, marketing shortcut strip, domain hero banner and quick actions bar. */
+/* ==========================================================================
+   2. Clean-up: Marketing, Nudges & Irrelevant Navigation
+   ========================================================================== */
+/* Hide CyberEdge promo, feature banners, and legacy scanner banners */
+#cyberedge-panel-promo,
+.notification-shown.ai-scanner-shown .htaccess-feature-banner,
+.notification-shown .ai-scanner-banner,
+.notification-banner.show,
 .dashboard-greeting,
 .cp-quick-actions,
 .cp-build-card,
 .cp-empty-nudge,
 .domain-hero,
-.quick-actions {
+.quick-actions,
+.overview-section {
     display: none !important;
 }
 
-/* This panel does not offer mail storage or CyberPanel's build-service marketing. */
+/* Hide header social links and promotional notification cards */
+#header-right .social-links,
+.cp-notif-item[data-key="emaildelivery"],
+.cp-notif-item[data-key="htaccess"] {
+    display: none !important;
+}
+
+/* Hide unused email hub, CyberPanel build-service marketing, and external links */
 #sidebar a[href="/base/hub/email"],
 #sidebar a[href="/base/buildServices"],
+#sidebar .menu-item-promo,
 #sidebar a[href^="https://platform.cyberpersons.com/"],
 #sidebar a[href^="https://cyberpanel.net/KnowledgeBase/"] {
     display: none !important;
 }
 
-/* The Help header is immediately followed by the Connect link in the stock layout. */
+/* Hide the Help header section */
 #sidebar .section-header:has(+ a[href^="https://platform.cyberpersons.com/"]) {
     display: none !important;
 }
 
-/* Table headers & active states: Navy #151577 */
+/* ==========================================================================
+   3. Sidebar UI & DPS Branding (CyberPanel 3.0 & 2.x)
+   ========================================================================== */
+/* Hide original CyberPanel logo images and text */
+html.cp-evergreen #sidebar .sidebar-logo .cp-brand-wordmark,
+.sidebar-logo .logo-icon img,
+.sidebar-logo .logo-text {
+    display: none !important;
+}
+
+/* Replace with DPS.MEDIA brand logo */
+html.cp-evergreen #sidebar .sidebar-logo,
+.sidebar-logo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 20px 22px !important;
+    background: transparent !important;
+    border: 0 !important;
+    height: auto !important;
+    min-height: 80px !important;
+}
+
+html.cp-evergreen #sidebar .sidebar-logo::before,
+.sidebar-logo .logo-icon {
+    content: "" !important;
+    display: block !important;
+    width: 184px !important;
+    height: 44px !important;
+    background-image: url('https://dps.media/wp-content/uploads/2023/08/dpsmedia.svg') !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: left center !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar Menu Item Polish */
+html.cp-evergreen #sidebar .menu-item {
+    color: #202938 !important;
+    font-weight: 500 !important;
+    border-radius: 6px !important;
+    margin: 2px 12px !important;
+    padding: 9px 12px !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+html.cp-evergreen #sidebar .menu-item .icon-wrapper i {
+    color: #6b7783 !important;
+    transition: color 0.2s ease !important;
+}
+
+html.cp-evergreen #sidebar .menu-item:hover {
+    background: #e8f6ed !important;
+    color: #151577 !important;
+}
+
+html.cp-evergreen #sidebar .menu-item:hover .icon-wrapper i {
+    color: #151577 !important;
+}
+
+html.cp-evergreen #sidebar .menu-item.active {
+    background: #e8f6ed !important;
+    color: #151577 !important;
+    font-weight: 600 !important;
+}
+
+html.cp-evergreen #sidebar .menu-item.active .icon-wrapper i {
+    color: #151577 !important;
+}
+
+/* Section Header Typography */
+html.cp-evergreen #sidebar .section-header {
+    color: #6b7783 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    margin-top: 18px !important;
+    padding-left: 20px !important;
+}
+
+/* Server Info Card in Sidebar */
+html.cp-evergreen #sidebar .server-info {
+    margin: 10px 14px !important;
+    background: #f7f9fb !important;
+    border: 1px solid #e1e8e3 !important;
+    border-radius: 8px !important;
+}
+
+html.cp-evergreen #sidebar .server-info .server-icon {
+    background: #e8f6ed !important;
+    color: #151577 !important;
+}
+
+/* ==========================================================================
+   4. Top Header Bar Polish (#header)
+   ========================================================================== */
+html.cp-evergreen #header {
+    display: flex !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e1e8e3 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+}
+
+html.cp-evergreen .cp-header-eyebrow {
+    color: #32b561 !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+}
+
+html.cp-evergreen .cp-header-title {
+    color: #151577 !important;
+    font-weight: 600 !important;
+}
+
+html.cp-evergreen #header .logout-btn {
+    background: #e8f6ed !important;
+    color: #151577 !important;
+    border: 1px solid #c7e8d1 !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    padding: 6px 14px !important;
+    transition: all 0.2s ease !important;
+}
+
+html.cp-evergreen #header .logout-btn:hover {
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+    color: #dc2626 !important;
+}
+
+html.cp-evergreen #header .theme-toggle,
+html.cp-evergreen #header .cp-notif-btn {
+    color: #151577 !important;
+}
+
+/* ==========================================================================
+   5. Login Page DPS Branding (CyberPanel 3.0 & Legacy)
+   ========================================================================== */
+/* Left side: Navy background + DPS Brand Graphic */
+html.cp-evergreen.cp-auth .col-login-left,
+.col-login-left {
+    display: flex !important;
+    background-color: #151577 !important;
+    background-image: url("https://dps.media/wp-content/uploads/2025/11/chrome_6AkkKmSNBI.png") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+}
+
+html.cp-evergreen.cp-auth .col-login-left *,
+.col-login-left * {
+    display: none !important;
+}
+
+/* Right side: DPS Logo & Title */
+html.cp-evergreen.cp-auth #loginForm h1,
+h1.text-transform-upr.text-center.panel-body.text-bold {
+    font-size: 0 !important;
+    position: relative !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+html.cp-evergreen.cp-auth #loginForm h1 img,
+img.center-block.text-center.my-20 {
+    display: none !important;
+}
+
+html.cp-evergreen.cp-auth #loginForm h1::before,
+.login-wrapper::before {
+    content: "" !important;
+    display: block !important;
+    width: 140px !important;
+    height: 48px !important;
+    margin: 0 auto 12px 0 !important;
+    background-image: url("https://dps.media/wp-content/uploads/2023/08/dpsmedia.svg") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: left center !important;
+}
+
+html.cp-evergreen.cp-auth #loginForm h1::after,
+h1.text-transform-upr.text-center.panel-body.text-bold::after {
+    content: "DPS Portal" !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #151577 !important;
+    letter-spacing: -0.5px !important;
+    display: block !important;
+    text-align: left !important;
+}
+
+html.cp-evergreen.cp-auth #loginForm h4.text-muted {
+    font-size: 0 !important;
+}
+
+html.cp-evergreen.cp-auth #loginForm h4.text-muted::after {
+    content: "Hệ thống quản trị Hosting & Cloud Server" !important;
+    font-size: 13.5px !important;
+    color: #6b7783 !important;
+    display: block !important;
+    text-align: left !important;
+}
+
+html.cp-evergreen.cp-auth button.btn.btn-login,
+button.btn.btn-login {
+    background-color: #151577 !important;
+    border-color: #151577 !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+}
+
+html.cp-evergreen.cp-auth button.btn.btn-login:hover,
+button.btn.btn-login:hover {
+    background-color: #0f0f59 !important;
+    border-color: #0f0f59 !important;
+}
+
+a.login-changelogs {
+    display: none !important;
+}
+
+/* ==========================================================================
+   6. Tables, Lists & Active States
+   ========================================================================== */
 #main-content table thead,
 #main-content table thead tr,
 #main-content table thead th,
@@ -193,8 +358,7 @@ html:root {
 #main-content .activity-tab.active,
 .cp-tab.active,
 .nav-tabs > li.active > a,
-.nav-pills > li.active > a,
-#sidebar li.active > a {
+.nav-pills > li.active > a {
     background: var(--dps-navy) !important;
     color: #ffffff !important;
     border-color: var(--dps-navy) !important;
@@ -206,7 +370,7 @@ html:root {
     background: var(--dps-green-soft) !important;
 }
 
-/* Chevrons: Navy #151577 */
+/* Chevrons & Carets: Navy #151577 */
 .fa-chevron-down,
 .fa-chevron-up,
 .fa-chevron-right,
@@ -221,23 +385,7 @@ html:root {
     color: var(--dps-navy) !important;
 }
 
-.insight-card:hover,
-.cp-qa-card:hover,
-.cp-ob-step:hover {
-    border-color: var(--dps-navy) !important;
-}
-
-.insight-icon,
-.progress-bar,
-.cp-ob-num {
-    background: var(--dps-navy) !important;
-}
-
-.insight-card:first-child .insight-icon {
-    background: var(--dps-green) !important;
-}
-
-/* Status icons & active indicators: Green #32b561 */
+/* Status indicators: Green #32b561 */
 .activity-table .status-active,
 .activity-table .status-success,
 .status-active,
@@ -305,214 +453,9 @@ button.btn-success {
     color: #ffffff !important;
 }
 
-/* Site Workspace & Detail page components */
-.cp-site-actions .cp-build-btn,
-.cp-site-actions .cp-build-btn.ghost,
-.cp-build-btn,
-.cp-build-btn.ghost {
-    background: var(--dps-navy) !important;
-    color: #ffffff !important;
-    border-color: var(--dps-navy) !important;
-}
-
-.cp-site-actions .cp-build-btn i,
-.cp-site-actions .cp-build-btn.ghost i,
-.cp-build-btn i,
-.cp-build-btn.ghost i {
-    color: #ffffff !important;
-}
-
-.cp-site-actions .cp-build-btn:hover,
-.cp-site-actions .cp-build-btn.ghost:hover,
-.cp-build-btn:hover,
-.cp-build-btn.ghost:hover {
-    background: #0f0f59 !important;
-    border-color: #0f0f59 !important;
-    color: #ffffff !important;
-}
-
-.cp-tab.active,
-#cp-site-tabs .cp-tab.active,
-#cp-wtabs .cp-tab.active {
-    background: var(--dps-navy) !important;
-    color: #ffffff !important;
-    border-color: var(--dps-navy) !important;
-}
-
-.cp-tab.active i,
-#cp-site-tabs .cp-tab.active i,
-#cp-wtabs .cp-tab.active i {
-    color: #ffffff !important;
-}
-
-.cp-tab:hover,
-#cp-site-tabs .cp-tab:hover,
-#cp-wtabs .cp-tab:hover {
-    color: var(--dps-navy) !important;
-    background: var(--dps-green-soft) !important;
-}
-
-.cp-tab:hover i,
-#cp-site-tabs .cp-tab:hover i,
-#cp-wtabs .cp-tab:hover i {
-    color: var(--dps-navy) !important;
-}
-
-.cp-site-head .cp-site-favicon {
-    background: var(--dps-green-soft) !important;
-    color: var(--dps-navy) !important;
-}
-
-.cp-site-head .cp-site-favicon i {
-    color: var(--dps-navy) !important;
-}
-
-.cp-tile .cp-tile-ic {
-    background: var(--dps-green-soft) !important;
-    color: var(--dps-navy) !important;
-}
-
-.cp-tile .cp-tile-ic i {
-    color: var(--dps-navy) !important;
-}
-
-.cp-tile:hover {
-    border-color: var(--dps-navy) !important;
-}
-
-.cp-tile:hover .cp-tile-title {
-    color: var(--dps-navy) !important;
-}
-
-/* Responsive Typography & High-DPI Scaling for 2K / 4K Displays */
-@media screen and (min-width: 1600px) {
-    body, #main-content {
-        font-size: 15px !important;
-    }
-    .form-control, input, select, textarea, label, .control-label, button, .btn, td, th {
-        font-size: 15px !important;
-    }
-    .form-control {
-        height: 42px !important;
-        padding: 8px 14px !important;
-    }
-    .btn {
-        padding: 8px 18px !important;
-        font-size: 15px !important;
-    }
-}
-
-@media screen and (min-width: 1920px) {
-    body, #main-content {
-        font-size: 16.5px !important;
-    }
-    .form-control, input, select, textarea, label, .control-label, button, .btn, td, th, .nav-tabs > li > a, .cp-tab {
-        font-size: 16.5px !important;
-    }
-    .form-control {
-        height: 46px !important;
-        padding: 10px 16px !important;
-    }
-    .btn {
-        padding: 10px 22px !important;
-        font-size: 16.5px !important;
-    }
-    #sidebar {
-        width: 260px !important;
-    }
-    #sidebar .sidebar-nav a, #sidebar a {
-        font-size: 16px !important;
-        padding: 12px 18px !important;
-    }
-    .table td, .table th {
-        padding: 1.1rem !important;
-    }
-    #main-content .container,
-    #main-content .container-fluid {
-        max-width: 1800px !important;
-    }
-}
-
-/* 2K / 1440p Displays (2200px+ viewport): ~1.5x font & UI scaling */
-@media screen and (min-width: 2200px) {
-    body, #main-content {
-        font-size: 19.5px !important;
-    }
-    .form-control, input, select, textarea, label, .control-label, button, .btn, td, th, .nav-tabs > li > a, .cp-tab, .activity-tab {
-        font-size: 19px !important;
-    }
-    .form-control {
-        height: 52px !important;
-        padding: 12px 20px !important;
-        font-size: 18.5px !important;
-        border-radius: 6px !important;
-    }
-    .btn {
-        padding: 12px 28px !important;
-        font-size: 18.5px !important;
-        border-radius: 6px !important;
-    }
-    #sidebar {
-        width: 300px !important;
-    }
-    #sidebar .sidebar-nav a, #sidebar a {
-        font-size: 18px !important;
-        padding: 14px 22px !important;
-    }
-    .table td, .table th {
-        padding: 1.3rem 1.5rem !important;
-    }
-    .panel, .card, .panel-body, .login-wrapper {
-        padding: 30px !important;
-        margin-bottom: 24px !important;
-    }
-    .nav-tabs > li > a, .cp-tab {
-        padding: 14px 26px !important;
-    }
-    .switch, .toggle, input[type="checkbox"] {
-        transform: scale(1.25);
-        transform-origin: center right;
-    }
-    #main-content .container,
-    #main-content .container-fluid {
-        max-width: 2200px !important;
-    }
-}
-
-/* 4K Displays (3000px+ viewport): ~1.75x scaling */
-@media screen and (min-width: 3000px) {
-    body, #main-content {
-        font-size: 23px !important;
-    }
-    .form-control, input, select, textarea, label, .control-label, button, .btn, td, th, .nav-tabs > li > a, .cp-tab, .activity-tab {
-        font-size: 22px !important;
-    }
-    .form-control {
-        height: 60px !important;
-        padding: 14px 24px !important;
-        font-size: 21px !important;
-    }
-    .btn {
-        padding: 14px 32px !important;
-        font-size: 21px !important;
-    }
-    #sidebar {
-        width: 360px !important;
-    }
-    #sidebar .sidebar-nav a, #sidebar a {
-        font-size: 21px !important;
-        padding: 16px 26px !important;
-    }
-    .table td, .table th {
-        padding: 1.5rem 1.8rem !important;
-    }
-}
-
 /* ==========================================================================
-   DPS.MEDIA Minimal Website List & File Manager Redesign
+   7. Site Workspace & Details View
    ========================================================================== */
-
-/* 1. Hide Website Screenshot Thumbnail & Compact Metadata Grid */
 .website-screenshot,
 img.website-screenshot,
 .screenshot-section img {
@@ -576,7 +519,9 @@ img.website-screenshot,
     color: var(--text-primary, #202938) !important;
 }
 
-/* 2. File Manager Redesign (DPS Navy & Green Theme) */
+/* ==========================================================================
+   8. File Manager Redesign (DPS Navy & Green Theme)
+   ========================================================================== */
 #navBar {
     background: #ffffff !important;
     border-bottom: 1px solid var(--border-color, #e1e8e3) !important;
@@ -777,22 +722,6 @@ img.website-screenshot,
     padding: 16px 24px !important;
 }
 
-.modal-body input.form-control, .modal-body select.form-control {
-    border-radius: 6px !important;
-    border: 1px solid var(--border-color, #e1e8e3) !important;
-    padding: 10px 14px !important;
-    height: auto !important;
-    font-size: 14px !important;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02) !important;
-    transition: all 0.2s ease !important;
-}
-
-.modal-body input.form-control:focus, .modal-body select.form-control:focus {
-    border-color: var(--dps-green, #32b561) !important;
-    box-shadow: 0 0 0 3px rgba(50, 181, 97, 0.15) !important;
-}
-
-/* Custom styled buttons and focus states */
 .form-control:focus, input:focus, select:focus, textarea:focus {
     border-color: var(--dps-green, #32b561) !important;
     box-shadow: 0 0 0 3px rgba(50, 181, 97, 0.15) !important;
@@ -814,4 +743,128 @@ img.website-screenshot,
     border-radius: 12px !important;
     border: 1px solid var(--border-color, #e1e8e3) !important;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01) !important;
+}
+
+/* ==========================================================================
+   9. Responsive Typography & High-DPI Scaling (FHD, 2K, 4K)
+   ========================================================================== */
+@media screen and (min-width: 1600px) {
+    body, #main-content {
+        font-size: 15px !important;
+    }
+    .form-control, input, select, textarea, label, .control-label, button, .btn, td, th {
+        font-size: 15px !important;
+    }
+    .form-control {
+        height: 42px !important;
+        padding: 8px 14px !important;
+    }
+    .btn {
+        padding: 8px 18px !important;
+        font-size: 15px !important;
+    }
+}
+
+@media screen and (min-width: 1920px) {
+    body, #main-content {
+        font-size: 16.5px !important;
+    }
+    .form-control, input, select, textarea, label, .control-label, button, .btn, td, th, .nav-tabs > li > a, .cp-tab {
+        font-size: 16.5px !important;
+    }
+    .form-control {
+        height: 46px !important;
+        padding: 10px 16px !important;
+    }
+    .btn {
+        padding: 10px 22px !important;
+        font-size: 16.5px !important;
+    }
+    #sidebar {
+        width: 260px !important;
+    }
+    #sidebar .sidebar-nav a, #sidebar a {
+        font-size: 16px !important;
+        padding: 12px 18px !important;
+    }
+    .table td, .table th {
+        padding: 1.1rem !important;
+    }
+    #main-content .container,
+    #main-content .container-fluid {
+        max-width: 1800px !important;
+    }
+}
+
+@media screen and (min-width: 2200px) {
+    body, #main-content {
+        font-size: 19.5px !important;
+    }
+    .form-control, input, select, textarea, label, .control-label, button, .btn, td, th, .nav-tabs > li > a, .cp-tab, .activity-tab {
+        font-size: 19px !important;
+    }
+    .form-control {
+        height: 52px !important;
+        padding: 12px 20px !important;
+        font-size: 18.5px !important;
+        border-radius: 6px !important;
+    }
+    .btn {
+        padding: 12px 28px !important;
+        font-size: 18.5px !important;
+        border-radius: 6px !important;
+    }
+    #sidebar {
+        width: 300px !important;
+    }
+    #sidebar .sidebar-nav a, #sidebar a {
+        font-size: 18px !important;
+        padding: 14px 22px !important;
+    }
+    .table td, .table th {
+        padding: 1.3rem 1.5rem !important;
+    }
+    .panel, .card, .panel-body, .login-wrapper {
+        padding: 30px !important;
+        margin-bottom: 24px !important;
+    }
+    .nav-tabs > li > a, .cp-tab {
+        padding: 14px 26px !important;
+    }
+    .switch, .toggle, input[type="checkbox"] {
+        transform: scale(1.25);
+        transform-origin: center right;
+    }
+    #main-content .container,
+    #main-content .container-fluid {
+        max-width: 2200px !important;
+    }
+}
+
+@media screen and (min-width: 3000px) {
+    body, #main-content {
+        font-size: 23px !important;
+    }
+    .form-control, input, select, textarea, label, .control-label, button, .btn, td, th, .nav-tabs > li > a, .cp-tab, .activity-tab {
+        font-size: 22px !important;
+    }
+    .form-control {
+        height: 60px !important;
+        padding: 14px 24px !important;
+        font-size: 21px !important;
+    }
+    .btn {
+        padding: 14px 32px !important;
+        font-size: 21px !important;
+    }
+    #sidebar {
+        width: 360px !important;
+    }
+    #sidebar .sidebar-nav a, #sidebar a {
+        font-size: 21px !important;
+        padding: 16px 26px !important;
+    }
+    .table td, .table th {
+        padding: 1.5rem 1.8rem !important;
+    }
 }
