@@ -251,7 +251,7 @@ html.cp-evergreen #header .cp-notif-btn {
 }
 
 /* ==========================================================================
-   5. Login Page DPS Branding (CyberPanel 3.0 & Legacy)
+   5. Login Page DPS Branding (CyberPanel 3.0 & Legacy Fallback)
    ========================================================================== */
 /* Left side: Navy background + DPS Brand Graphic */
 html.cp-evergreen.cp-auth .col-login-left,
@@ -269,7 +269,7 @@ html.cp-evergreen.cp-auth .col-login-left *,
     display: none !important;
 }
 
-/* Right side: DPS Logo & Title */
+/* Legacy fallback: Single DPS Logo & Title */
 html.cp-evergreen.cp-auth #loginForm h1,
 h1.text-transform-upr.text-center.panel-body.text-bold {
     font-size: 0 !important;
@@ -283,8 +283,7 @@ img.center-block.text-center.my-20 {
     display: none !important;
 }
 
-html.cp-evergreen.cp-auth #loginForm h1::before,
-.login-wrapper::before {
+html.cp-evergreen.cp-auth #loginForm h1::before {
     content: "" !important;
     display: block !important;
     width: 140px !important;
@@ -312,26 +311,28 @@ html.cp-evergreen.cp-auth #loginForm h4.text-muted {
 }
 
 html.cp-evergreen.cp-auth #loginForm h4.text-muted::after {
-    content: "Hệ thống quản trị Hosting & Cloud Server" !important;
+    content: "DPS Cloud & Hosting Management System" !important;
     font-size: 13.5px !important;
     color: #6b7783 !important;
     display: block !important;
     text-align: left !important;
 }
 
-html.cp-evergreen.cp-auth button.btn.btn-login,
-button.btn.btn-login {
-    background-color: #151577 !important;
-    border-color: #151577 !important;
+html.cp-evergreen.cp-auth button.btn.btn-login:not(.btn-submit-primary),
+button.btn.btn-login:not(.btn-submit-primary) {
+    background-color: #32b561 !important;
+    background-image: linear-gradient(135deg, #2bb656 0%, #1e8a40 100%) !important;
+    border-color: #289950 !important;
     color: #ffffff !important;
-    border-radius: 6px !important;
+    border-radius: 8px !important;
     font-weight: 600 !important;
 }
 
-html.cp-evergreen.cp-auth button.btn.btn-login:hover,
-button.btn.btn-login:hover {
-    background-color: #0f0f59 !important;
-    border-color: #0f0f59 !important;
+html.cp-evergreen.cp-auth button.btn.btn-login:not(.btn-submit-primary):hover,
+button.btn.btn-login:not(.btn-submit-primary):hover {
+    background-color: #289950 !important;
+    background-image: linear-gradient(135deg, #1e8a40 0%, #166a31 100%) !important;
+    border-color: #1e8a40 !important;
 }
 
 a.login-changelogs {

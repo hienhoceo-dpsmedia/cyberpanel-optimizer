@@ -1,0 +1,1306 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Đăng Nhập dps.media — Cổng Quản Trị & Tiếp Thị DPS.MEDIA</title>
+
+    <link rel="icon" type="image/svg+xml" href="https://dps.media/wp-content/uploads/2023/08/dpsmedia.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --dps-nav-primary-navy: #212c74;
+            --dps-nav-navy-dark: #141c52;
+            --dps-nav-surface-low: #eef1fc;
+            --dps-nav-secondary-green: #2bb656;
+            --dps-nav-secondary-dark: #1e8a40;
+            --dps-nav-secondary-bg: #eaf8ef;
+            --dps-nav-surface-container: #e2e8f0;
+            --dps-nav-border-navy: #cbd5e1;
+            --dps-nav-text-main: #0f172a;
+            --dps-nav-text-sub: #64748b;
+            --dps-gold: #f59e0b;
+            --dps-bg-clean: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body.caldps-login-page {
+            background-color: var(--dps-bg-clean) !important;
+            color: var(--dps-nav-text-main);
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 24px 20px;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 1. TOP PORTAL SEO BAR */
+        .caldps-top-portal-bar {
+            width: 100%;
+            max-width: 1180px;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+        }
+        .caldps-portal-h1 {
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-size: 13.5px !important;
+            font-weight: 700 !important;
+            color: var(--dps-nav-primary-navy) !important;
+            margin: 0 !important;
+            padding: 6px 16px !important;
+            background: #ffffff !important;
+            border: 1px solid var(--dps-nav-surface-container) !important;
+            border-radius: 30px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+            letter-spacing: -0.01em !important;
+        }
+        .caldps-portal-h1 i {
+            color: var(--dps-nav-secondary-green) !important;
+            font-size: 13px !important;
+        }
+        .caldps-domain-pill {
+            font-family: "JetBrains Mono", monospace !important;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+            color: var(--dps-nav-secondary-dark) !important;
+            background: var(--dps-nav-secondary-bg) !important;
+            border: 1px solid rgba(5, 150, 105, 0.2) !important;
+            padding: 2px 8px !important;
+            border-radius: 6px !important;
+        }
+
+        /* 2. CARD CONTAINER */
+        .caldps-wrap {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            margin: auto 0;
+        }
+        .caldps-card {
+            display: flex !important;
+            flex-direction: row !important;
+            width: min(1380px, calc(100vw - 36px));
+            min-height: 730px;
+            background: #ffffff;
+            border: 1px solid rgba(203, 213, 225, 0.7) !important;
+            border-radius: 28px;
+            box-shadow: 0 25px 70px -10px rgba(15, 23, 42, 0.09), 0 8px 24px -4px rgba(15, 23, 42, 0.04);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* TRONG DONG WATERMARK */
+        @keyframes dpsDrumSpinCounterClockwise {
+            from { transform: translate3d(0, 0, 0) rotate(360deg); }
+            to   { transform: translate3d(0, 0, 0) rotate(0deg); }
+        }
+        .dps-megamenu-drum-bg {
+            position: absolute;
+            left: 34%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 760px;
+            height: 760px;
+            pointer-events: none;
+            opacity: 0.10;
+            z-index: 0;
+            contain: strict;
+            -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 38%, rgba(0,0,0,0) 65%);
+            mask-image: radial-gradient(circle at center, rgba(0,0,0,1) 38%, rgba(0,0,0,0) 65%);
+        }
+        .dps-megamenu-drum-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            animation: dpsDrumSpinCounterClockwise 80s linear infinite;
+        }
+
+        /* ==================== COT TRAI: DICH VU 4 TABS ==================== */
+        .caldps-left-custom {
+            width: 67%;
+            padding: 24px 30px 22px;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            border-right: 1.5px solid rgba(226, 232, 240, 0.8) !important;
+            z-index: 1;
+        }
+        .left-content-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        /* THANH 4 TABS */
+        .dps-mega-tabs-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            height: 48px;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1.5px solid var(--dps-nav-surface-container);
+            position: relative;
+            z-index: 2;
+        }
+        .dps-mega-tabs-list {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex: 1;
+            min-width: 0;
+        }
+        .dps-mega-tabs-list::-webkit-scrollbar { display: none; }
+        .dps-mega-tab-btn {
+            background: #ffffff;
+            border: 1.5px solid var(--dps-nav-surface-container);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dps-nav-primary-navy);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+        }
+        .dps-mega-tab-btn:hover {
+            border-color: var(--dps-nav-secondary-green);
+            color: var(--dps-nav-secondary-dark);
+            transform: translateY(-1px);
+        }
+        .dps-mega-tab-btn.active {
+            background: var(--dps-nav-primary-navy);
+            color: #ffffff;
+            border-color: var(--dps-nav-primary-navy);
+            box-shadow: 0 4px 14px rgba(33, 44, 116, 0.25);
+        }
+        .dps-mega-tab-btn.active i { color: #86efac !important; }
+
+        /* LUOI DICH VU */
+        .dps-mega-sym-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: stretch;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+        .dps-tab-pane {
+            display: none;
+            animation: dpsFadeInTab 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .dps-tab-pane.active {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        @keyframes dpsFadeInTab {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .dps-mega-sym-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            flex: 1;
+        }
+        .dps-mega-section-title {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dps-nav-primary-navy);
+            letter-spacing: 0.04em;
+            margin: 0 0 10px 0;
+            padding: 0;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dps-mega-stack {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .dps-mega-card {
+            padding: 11px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--dps-nav-surface-container);
+            background: #ffffff !important;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            flex: 1;
+        }
+        .dps-mega-card:hover {
+            background: #ffffff !important;
+            border-color: var(--dps-nav-secondary-green);
+            transform: translateX(4px);
+            box-shadow: 0 4px 16px rgba(43, 182, 86, 0.15);
+        }
+        .dps-icon-box {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        .dps-icon-navy {
+            background: var(--dps-nav-surface-low);
+            color: var(--dps-nav-primary-navy);
+            border: 1px solid rgba(33, 44, 116, 0.15);
+        }
+        .dps-icon-green {
+            background: var(--dps-nav-secondary-bg);
+            color: var(--dps-nav-secondary-green);
+            border: 1px solid rgba(5, 150, 105, 0.2);
+        }
+        .dps-icon-purple {
+            background: #f5f3ff;
+            color: #6366f1;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .dps-icon-blue {
+            background: #eff6ff;
+            color: #0284c7;
+            border: 1px solid rgba(2, 132, 199, 0.2);
+        }
+        .dps-icon-red {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid rgba(220, 38, 38, 0.2);
+        }
+        .dps-card-info { flex: 1; min-width: 0; }
+        .dps-card-title {
+            margin: 0;
+            padding: 0;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--dps-nav-primary-navy);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 1.35;
+            white-space: nowrap;
+        }
+        .dps-card-sub {
+            font-size: 11.5px;
+            color: var(--dps-nav-text-sub);
+            margin-top: 2px;
+            line-height: 1.35;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .dps-badge {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 4px;
+            line-height: 1;
+            letter-spacing: 0.04em;
+        }
+        .dps-badge-pro { background: #0f172a; color: #ffffff; }
+        .dps-badge-hot { background: #dc2626; color: #ffffff; }
+        .dps-badge-free { background: #15803d; color: #ffffff; }
+        .dps-badge-ai { background: #0369a1; color: #ffffff; }
+
+        /* FOOTER SUPPORT */
+        .caldps-support-box {
+            margin-top: 16px;
+            padding: 11px 16px;
+            border: 1px solid #cde4cf;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+        .support-info-text {
+            font-size: 12.5px;
+            color: #14532d;
+            line-height: 1.45;
+        }
+        .support-info-heading {
+            margin: 0;
+            padding: 0;
+            color: #0f4021;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline;
+        }
+        .hotline-badge-pill {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: #ffffff;
+            background: #15803d;
+            padding: 3px 9px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ==================== COT PHAI: FORM DANG NHAP ==================== */
+        .caldps-right {
+            width: 33%;
+            padding: 24px 32px 22px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .caldps-right-inner {
+            width: 100%;
+            max-width: 350px;
+            height: 100%;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            margin: 0 auto;
+        }
+        .right-header-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 48px;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1.5px solid var(--dps-nav-surface-container);
+        }
+        .dps-brand-badge-mini {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--dps-nav-secondary-dark);
+            background: var(--dps-nav-secondary-bg);
+            border: 1px solid rgba(5, 150, 105, 0.2);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .portal-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: #166534;
+            background: #f0fdf4;
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid rgba(22, 101, 52, 0.25);
+        }
+        .status-dot-pulse {
+            width: 7px;
+            height: 7px;
+            background: #2bb656;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 2px rgba(43, 182, 86, 0.3);
+            animation: dpsDotPulse 2s infinite;
+        }
+        @keyframes dpsDotPulse {
+            0% { box-shadow: 0 0 0 0 rgba(43, 182, 86, 0.6); }
+            70% { box-shadow: 0 0 0 6px rgba(43, 182, 86, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(43, 182, 86, 0); }
+        }
+
+        .right-middle-zone {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            margin: auto 0;
+        }
+        .right-brand-intro {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        .caldps-logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 290px;
+            margin: 0 auto 12px;
+            padding: 6px 12px;
+            background: radial-gradient(circle at center, rgba(43, 182, 86, 0.08) 0%, rgba(99, 102, 241, 0.04) 50%, transparent 75%);
+            border-radius: 16px;
+        }
+        .caldps-logo {
+            max-width: 100%;
+            width: 160px;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.05));
+            transition: all 0.28s ease;
+        }
+        .caldps-logo:hover { transform: scale(1.03); }
+        .caldps-greeting {
+            font-size: 1.3rem;
+            line-height: 1.25;
+            font-weight: 700;
+            color: var(--dps-nav-primary-navy);
+            text-align: center;
+            margin: 0 0 4px 0;
+            padding: 0;
+        }
+        .caldps-subgreeting {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dps-nav-text-sub);
+            margin: 0;
+        }
+
+        /* FORM INPUTS */
+        .right-form-container {
+            width: 100%;
+            max-width: 345px;
+            margin: 0 auto;
+        }
+        .dps-input-wrap {
+            position: relative;
+            margin-bottom: 14px;
+            width: 100%;
+        }
+        .dps-input-icon-box {
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .dps-input {
+            width: 100% !important;
+            height: 50px !important;
+            padding: 12px 16px 12px 50px !important;
+            border-radius: 12px !important;
+            border: 1.5px solid var(--dps-nav-surface-container) !important;
+            background: #f8fafc !important;
+            color: var(--dps-nav-text-main) !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+            transition: all 0.2s ease !important;
+            outline: none !important;
+        }
+        .dps-input:focus {
+            background: #ffffff !important;
+            border-color: var(--dps-nav-primary-navy) !important;
+            box-shadow: 0 0 0 3.5px rgba(33, 44, 116, 0.12) !important;
+        }
+        .dps-input-wrap input[type=password] {
+            padding-right: 48px !important;
+        }
+        .dps-pass-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+            z-index: 5;
+        }
+        .dps-pass-toggle:hover {
+            color: var(--dps-nav-primary-navy);
+        }
+        .dps-select {
+            cursor: pointer;
+            appearance: auto;
+        }
+
+        /* SUBMIT BUTTON */
+        .btn-submit-primary {
+            width: 100% !important;
+            min-height: 50px !important;
+            padding: 13px 16px !important;
+            border: none !important;
+            border-radius: 12px !important;
+            background: linear-gradient(135deg, #2bb656 0%, #1e8a40 100%) !important;
+            color: #ffffff !important;
+            font-size: 1.02rem !important;
+            font-weight: 700 !important;
+            cursor: pointer !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+            box-shadow: 0 4px 14px rgba(43, 182, 86, 0.28) !important;
+            transition: all 0.22s ease !important;
+        }
+        .btn-submit-primary:hover {
+            background: linear-gradient(135deg, #1e8a40 0%, #166a31 100%) !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 6px 18px rgba(43, 182, 86, 0.38) !important;
+        }
+
+        /* FOOTER SECURITY */
+        .right-footer-security {
+            width: 100%;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footer-security-guard {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #334155;
+            letter-spacing: 0.03em;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+        .footer-security-guard i {
+            color: var(--dps-nav-secondary-green);
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            body.caldps-login-page {
+                display: block !important;
+                padding: 16px 12px 36px !important;
+            }
+            .caldps-card {
+                display: flex !important;
+                flex-direction: column-reverse !important;
+                width: 100% !important;
+                max-width: 760px !important;
+                min-height: auto !important;
+                margin: 0 auto !important;
+            }
+            .caldps-left-custom,
+            .caldps-right {
+                width: 100% !important;
+                border-right: none !important;
+            }
+            .caldps-right {
+                padding: 24px 20px 20px !important;
+            }
+            .caldps-left-custom {
+                border-top: 1.5px solid var(--dps-nav-surface-container) !important;
+                padding: 24px 20px !important;
+            }
+            .dps-mega-sym-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .dps-megamenu-drum-bg {
+                left: 50% !important;
+                top: 65% !important;
+                width: 600px !important;
+                height: 600px !important;
+            }
+        }
+        @media (max-width: 768px) {
+            body.caldps-login-page {
+                padding: 10px 8px 24px !important;
+            }
+            .caldps-card {
+                border-radius: 16px !important;
+            }
+            .caldps-right {
+                padding: 20px 14px 18px !important;
+            }
+            .caldps-left-custom {
+                padding: 18px 12px 18px !important;
+            }
+            .dps-mega-tabs-list {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 6px !important;
+            }
+            .dps-mega-tab-btn {
+                padding: 9px 8px !important;
+                font-size: 12px !important;
+                width: 100% !important;
+                justify-content: center;
+            }
+            .dps-mega-sym-grid {
+                grid-template-columns: 1fr !important;
+                gap: 8px !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="caldps-login-page">
+
+    <!-- 1. TOP PORTAL SEO BAR -->
+    <div class="caldps-top-portal-bar">
+        <h1 class="caldps-portal-h1">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Đăng Nhập</span>
+            <span class="caldps-domain-pill">dps.media</span>
+        </h1>
+    </div>
+
+    <!-- 2. MAIN CARD -->
+    <div class="caldps-wrap">
+        <main class="caldps-card" role="main">
+
+            <!-- TRONG DONG WATERMARK -->
+            <div class="dps-megamenu-drum-bg">
+                <img src="https://dps.media/wp-content/plugins/dps-shield/assets/img/trong-dong-dong-son-opt.webp" alt="Trống Đồng Đông Sơn" loading="lazy" width="760" height="760">
+            </div>
+
+            <!-- COT TRAI: DICH VU 4 TABS -->
+            <div class="caldps-left-custom">
+                <div class="left-content-inner">
+                    <!-- TABS HEADER -->
+                    <div class="dps-mega-tabs-header">
+                        <div class="dps-mega-tabs-list">
+                            <button type="button" class="dps-mega-tab-btn active" data-tab="dich-vu">
+                                <i class="fa-solid fa-bullhorn" style="color: var(--dps-nav-secondary-green);"></i>
+                                <span>Dịch Vụ</span>
+                            </button>
+                            <button type="button" class="dps-mega-tab-btn" data-tab="ai-auto">
+                                <i class="fa-solid fa-wand-magic-sparkles" style="color: #6366f1;"></i>
+                                <span>AI & Auto</span>
+                                <span class="dps-badge dps-badge-hot">HOT</span>
+                            </button>
+                            <button type="button" class="dps-mega-tab-btn" data-tab="cong-cu">
+                                <i class="fa-solid fa-toolbox" style="color: var(--dps-nav-primary-navy);"></i>
+                                <span>Công Cụ</span>
+                                <span class="dps-badge dps-badge-free">FREE</span>
+                            </button>
+                            <button type="button" class="dps-mega-tab-btn" data-tab="blog">
+                                <i class="fa-solid fa-newspaper" style="color: #6366f1;"></i>
+                                <span>Blog Marketing</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 1: DICH VU -->
+                    <div class="dps-tab-pane active" id="tab-dich-vu">
+                        <div class="dps-mega-sym-grid">
+                            <div class="dps-mega-sym-col">
+                                <h2 class="dps-mega-section-title">GIẢI PHÁP DIGITAL & TRUYỀN THÔNG</h2>
+                                <div class="dps-mega-stack">
+                                    <a href="https://dps.media/dich-vu-truyen-thong-tong-the/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-users-gear"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Truyền Thông Tổng Thể</span><span class="dps-badge dps-badge-pro">TRỌN GÓI</span></h3>
+                                            <div class="dps-card-sub">Phòng Marketing thuê ngoài trọn gói cho SME</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-seo-tong-the/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Dịch Vụ SEO Tổng Thể</span></h3>
+                                            <div class="dps-card-sub">Đưa từ khóa lên TOP Google bền vững</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-thiet-ke-website/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-solid fa-laptop-code"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Thiết Kế Website Chuẩn SEO</span></h3>
+                                            <div class="dps-card-sub">Tốc độ cao, chuẩn Core Web Vitals</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-quang-cao/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-brands fa-meta"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Quảng Cáo Performance Ads</span></h3>
+                                            <div class="dps-card-sub">Facebook, Google, TikTok Ads tối ưu CPL</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-cham-soc-fanpage/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-comments"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Chăm Sóc Fanpage & Social</span></h3>
+                                            <div class="dps-card-sub">Xây dựng kênh và sản xuất nội dung định kỳ</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-thiet-ke-do-hoa/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-solid fa-bezier-curve"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Thiết Kế Đồ Họa & Nhận Diện</span></h3>
+                                            <div class="dps-card-sub">Bộ nhận diện thương hiệu, banner quảng cáo</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="dps-mega-sym-col">
+                                <h2 class="dps-mega-section-title">TIẾP THỊ CHUYỂN ĐỔI & TĂNG TRƯỞNG</h2>
+                                <div class="dps-mega-stack">
+                                    <a href="https://dps.media/dich-vu-dang-ky-gov/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-shield-halved"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Đăng Ký Bộ Công Thương (GOV)</span></h3>
+                                            <div class="dps-card-sub">Hợp pháp hóa website TMĐT uy tín</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-google-maps/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-map-location-dot"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Xác Minh & SEO Google Maps</span></h3>
+                                            <div class="dps-card-sub">Tăng hiển thị doanh nghiệp địa phương</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-content-marketing/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-pen-fancy"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Dịch Vụ Content Marketing</span></h3>
+                                            <div class="dps-card-sub">Sáng tạo nội dung chuẩn SEO thu hút khách hàng</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-e-commerce/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-solid fa-cart-shopping"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Dịch Vụ E-Commerce</span></h3>
+                                            <div class="dps-card-sub">Phát triển gian hàng Shopee, TikTok Shop</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-booking-kols/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-solid fa-star"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Dịch Vụ Booking KOLs & KOC</span></h3>
+                                            <div class="dps-card-sub">Kết nối người nổi tiếng lan tỏa thương hiệu</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-seeding/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-users-viewfinder"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Dịch Vụ Seeding Đa Kênh</span></h3>
+                                            <div class="dps-card-sub">Tạo hiệu ứng đám đông, tăng độ tin cậy</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: AI & AUTO -->
+                    <div class="dps-tab-pane" id="tab-ai-auto">
+                        <div class="dps-mega-sym-grid">
+                            <div class="dps-mega-sym-col">
+                                <h2 class="dps-mega-section-title">CHĂM SÓC ĐA KÊNH BẰNG AI</h2>
+                                <div class="dps-mega-stack">
+                                    <a href="https://dps.media/seo-web30s-tu-dong-bang-ai/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-solid fa-globe"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Chăm Sóc Content Web30s / SEO AI</span></h3>
+                                            <div class="dps-card-sub">Tự động viết bài chuẩn SEO Web30s theo lịch</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/tu-dong-viet-bai-va-dang-fanpage-quy-trinh-5-buoc-toi-uu-bang-ai/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-brands fa-facebook"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Tự Động Đăng Bài Fanpage Facebook AI</span></h3>
+                                            <div class="dps-card-sub">Lên lịch, sáng tạo content & visual tự động</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/cham-soc-google-maps-tu-dong/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-location-dot"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Chăm Sóc Google Maps Tự Động</span></h3>
+                                            <div class="dps-card-sub">Tự động cập nhật bài đăng & chăm sóc Maps AI</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/cham-soc-linkedin-tu-dong/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-brands fa-linkedin"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Chăm Sóc LinkedIn B2B Tự Động</span></h3>
+                                            <div class="dps-card-sub">Xây dựng mạng lưới & tiếp cận khách hàng B2B</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-cham-soc-instagram/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-red"><i class="fa-brands fa-instagram"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Dịch Vụ Chăm Sóc Instagram AI</span></h3>
+                                            <div class="dps-card-sub">Tự động sáng tạo Reels, hình ảnh & tương tác</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-vu-cham-soc-zalo-oa/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-solid fa-comment-dots"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Chăm Sóc Zalo Official Account (OA)</span></h3>
+                                            <div class="dps-card-sub">Chăm sóc khách hàng & broadcast tự động Zalo</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="dps-mega-sym-col">
+                                <h2 class="dps-mega-section-title">GIẢI PHÁP AI & WORKFLOW</h2>
+                                <div class="dps-mega-stack">
+                                    <a href="https://dps.media/trien-khai-nhanh-ung-dung-google-ai-studio-len-hosting-va-ten-mien-tuy-chinh-cho-doanh-nghiep/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-brands fa-google"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Triển Khai Google AI Studio App</span><span class="dps-badge dps-badge-hot">HOT</span></h3>
+                                            <div class="dps-card-sub">Build web app AI lên Hosting & Tên miền riêng</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/he-thong-bao-gia-rag-2026/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-brain"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Hệ Thống Báo Giá RAG AI 2026</span><span class="dps-badge dps-badge-ai">DỰ ÁN</span></h3>
+                                            <div class="dps-card-sub">Trợ lý AI tư vấn & báo giá tự động theo data</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/tu-dong-hoa-dang-quang-cao-facebook-n8n/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-diagram-project"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Tự Động Hóa Ads Facebook (n8n)</span><span class="dps-badge dps-badge-ai">n8n</span></h3>
+                                            <div class="dps-card-sub">Workflow n8n tối ưu & vận hành ads tự động</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/dich-tu-dong-website-wordpress-bang-ai/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-language"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Dịch Website WordPress Bằng AI</span><span class="dps-badge dps-badge-free">THEO TỪ</span></h3>
+                                            <div class="dps-card-sub">Dịch đa ngôn ngữ chuẩn ngữ cảnh chuyên ngành</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/he-thong-auto-seo-bot/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-robot"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Auto Crawl & SEO Bot AI</span><span class="dps-badge dps-badge-pro">PRO</span></h3>
+                                            <div class="dps-card-sub">Tự động theo dõi đối thủ và submit index Google</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/he-thong-chat-bot-ai-cskh/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-solid fa-headset"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Chatbot CSKH AI Đa Nền Tảng</span></h3>
+                                            <div class="dps-card-sub">Phản hồi tin nhắn tự động 24/7 trên FB, Web, Zalo</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: CONG CU -->
+                    <div class="dps-tab-pane" id="tab-cong-cu">
+                        <div class="dps-mega-sym-grid">
+                            <div class="dps-mega-sym-col">
+                                <h2 class="dps-mega-section-title">TIỆN ÍCH VIDEO & MẠNG XÃ HỘI</h2>
+                                <div class="dps-mega-stack">
+                                    <a href="https://dps.media/video-downloader/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-download"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Tải Video Đa Nền Tảng (4K)</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Tải video TikTok, FB, YouTube không logo</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/lay-uid-facebook/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-brands fa-facebook-f"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Lấy UID Facebook Nhanh</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Tra cứu UID tài khoản, fanpage, group</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/lay-2fa-facebook/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-solid fa-key"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Lấy Mã 2FA Facebook</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Tạo mã bảo mật 2 lớp online</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/free-google-flow-veo-omni-video-watermark-remover/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-solid fa-video-slash"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Xóa Watermark Google Veo / Flow</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Xóa logo video AI Veo, Flow & Omni miễn phí</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/gemini-ai-watermark-removal/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-solid fa-wand-magic"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Gemini AI Watermark Removal</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Xử lý watermark ảnh AI thông minh</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/free-notebooklm-watermark-remover/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-book-open"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Xóa Watermark NotebookLM</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Xóa logo watermark tài liệu AI NotebookLM</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="dps-mega-sym-col">
+                                <h2 class="dps-mega-section-title">CÔNG CỤ QUẢN LÝ & MARKETING</h2>
+                                <div class="dps-mega-stack">
+                                    <a href="https://dps.media/cach-tao-ma-qr-code-mien-phi/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-qrcode"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Tạo Mã QR Code Miễn Phí</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Tùy biến màu sắc, chèn logo thương hiệu</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/tao-ma-viet-qr-ngan-hang/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-building-columns"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Tạo Mã VietQR Ngân Hàng</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Tạo QR thanh toán chuyển khoản NAPAS</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/go/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-link"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Rút Gọn Link (dps.media/go)</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Rút gọn link ngắn, theo dõi lượt click</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/image-optimizer/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-solid fa-image"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Tối Ưu Hình Ảnh (Image Optimizer)</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Nén ảnh WebP giảm 80% dung lượng</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/tra-cuu-dns-hang-loat-giai-phap-toi-uu-cho-quan-ly-ten-mien/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-network-wired"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Tra Cứu DNS Hàng Loạt</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Kiểm tra IP & bản ghi DNS tên miền siêu tốc</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/lay-link-review-google-maps-truc-tiep/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-solid fa-location-dot"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Tạo Link Review Google Maps</span><span class="dps-badge dps-badge-free">FREE</span></h3>
+                                            <div class="dps-card-sub">Tạo link đánh giá 5 sao trực tiếp cho khách</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: BLOG -->
+                    <div class="dps-tab-pane" id="tab-blog">
+                        <div class="dps-mega-sym-grid">
+                            <div class="dps-mega-sym-col">
+                                <h2 class="dps-mega-section-title">CHUYÊN MỤC NỔI BẬT & NỀN TẢNG</h2>
+                                <div class="dps-mega-stack">
+                                    <a href="https://dps.media/blog/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-solid fa-newspaper"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Tất Cả Bài Viết (Blog)</span><span class="dps-badge dps-badge-pro">TẤT CẢ</span></h3>
+                                            <div class="dps-card-sub">Cẩm nang Digital Marketing tổng hợp</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/ai-marketing/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>AI Marketing & Tools</span><span class="dps-badge dps-badge-hot">HOT</span></h3>
+                                            <div class="dps-card-sub">Ứng dụng AI thực chiến vào Marketing</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/n8n-marketing/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-diagram-project"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>n8n & Tự Động Hóa</span><span class="dps-badge dps-badge-hot">HOT</span></h3>
+                                            <div class="dps-card-sub">Tối ưu quy trình & vận hành bằng n8n</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/facebook-marketing/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-brands fa-facebook-f"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Facebook Marketing</span></h3>
+                                            <div class="dps-card-sub">Tối ưu Ads, Fanpage & thuật toán Meta</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/google-marketing/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-brands fa-google"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Google Marketing & SEO</span></h3>
+                                            <div class="dps-card-sub">SEO Onpage/Offpage & Google Ads</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/tiktok-marketing/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-brands fa-tiktok"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>TikTok Marketing & Shop</span></h3>
+                                            <div class="dps-card-sub">Thuật toán video ngắn, Livestream & Ads</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="dps-mega-sym-col">
+                                <h2 class="dps-mega-section-title">CÔNG NGHỆ, KÊNH & THỊ TRƯỜNG</h2>
+                                <div class="dps-mega-stack">
+                                    <a href="https://dps.media/category/instagram-marketing/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-purple"><i class="fa-brands fa-instagram"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Instagram Marketing</span></h3>
+                                            <div class="dps-card-sub">Sáng tạo Reels, visual & tương tác IG</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/linkedin-marketing/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-brands fa-linkedin-in"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>LinkedIn Marketing B2B</span></h3>
+                                            <div class="dps-card-sub">Xây dựng thương hiệu & khách hàng B2B</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/x-twitter-marketing/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-navy"><i class="fa-brands fa-x-twitter"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>X (Twitter) Marketing</span></h3>
+                                            <div class="dps-card-sub">Tiếp cận thị trường Tech, Crypto & Global</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/e-commerce/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-red"><i class="fa-solid fa-cart-shopping"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Shopee & E-Commerce</span></h3>
+                                            <div class="dps-card-sub">Tối ưu gian hàng TMĐT & Flash Sale</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/wordpress-website/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-blue"><i class="fa-brands fa-wordpress"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>WordPress & Website</span></h3>
+                                            <div class="dps-card-sub">Kỹ thuật web, tối ưu tốc độ & Core Web Vitals</div>
+                                        </div>
+                                    </a>
+                                    <a href="https://dps.media/category/booking-pr-kols/" target="_blank" rel="noopener" class="dps-mega-card">
+                                        <div class="dps-icon-box dps-icon-green"><i class="fa-solid fa-star"></i></div>
+                                        <div class="dps-card-info">
+                                            <h3 class="dps-card-title"><span>Booking PR & KOLs</span></h3>
+                                            <div class="dps-card-sub">Chiến lược Influencer & Báo chí uy tín</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FOOTER SUPPORT -->
+                    <div class="caldps-support-box">
+                        <div class="support-info-text">
+                            Cần hỗ trợ ngay? Gọi <a href="tel:0961545445" class="hotline-badge-pill" title="Hotline hỗ trợ"><i class="fa-solid fa-phone"></i> 0961 54 54 45</a><br>
+                            <h4 class="support-info-heading">Đội ngũ chuyên gia tiếp thị số luôn sẵn sàng giải đáp mọi thắc mắc của bạn</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COT PHAI: FORM DANG NHAP -->
+            <div ng-app="loginSystem" ng-controller="loginSystem" class="caldps-right">
+                <div class="caldps-right-inner">
+                    <!-- HEADER STATUS -->
+                    <div class="right-header-row">
+                        <div class="dps-brand-badge-mini">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>DPS.MEDIA ECOSYSTEM</span>
+                        </div>
+                        <div class="portal-status-pill">
+                            <span class="status-dot-pulse"></span>
+                            <span>Shield Active</span>
+                        </div>
+                    </div>
+
+                    <!-- LOGO & GREETING -->
+                    <div class="right-middle-zone">
+                        <div class="right-brand-intro">
+                            <div class="caldps-logo-wrap">
+                                <img class="caldps-logo" src="https://dps.media/wp-content/uploads/2025/08/1200-768x289.png" alt="DPS.MEDIA Logo" width="160" height="32">
+                            </div>
+                            <h2 class="caldps-greeting">Chào mừng admin quay lại!</h2>
+                            <p class="caldps-subgreeting">Cổng quản trị máy chủ & tiếp thị số</p>
+                        </div>
+
+                        <!-- LOGIN FORM -->
+                        <div class="right-form-container">
+                            <form id="loginForm">
+                                <div class="dps-input-wrap">
+                                    <div class="dps-input-icon-box dps-icon-navy"><i class="fa-solid fa-user-shield"></i></div>
+                                    <input id="cp-login-username" ng-keypress="initiateLogin($event)" ng-model="username" type="text" class="dps-input" placeholder="Tên đăng nhập hoặc Email" required autocomplete="username">
+                                </div>
+
+                                <div class="dps-input-wrap">
+                                    <div class="dps-input-icon-box dps-icon-green"><i class="fa-solid fa-lock"></i></div>
+                                    <input id="password" ng-keypress="initiateLogin($event)" ng-model="password" type="password" class="dps-input" placeholder="Mật khẩu" required autocomplete="current-password">
+                                    <button type="button" id="dpsPassToggle" class="dps-pass-toggle" aria-label="Hiện mật khẩu"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+
+                                <div ng-hide="verifyCode" class="dps-input-wrap">
+                                    <div class="dps-input-icon-box dps-icon-purple"><i class="fa-solid fa-key"></i></div>
+                                    <input id="cp-login-twofa" ng-keypress="initiateLogin($event)" ng-model="twofa" type="text" class="dps-input" placeholder="Mã xác thực 2FA Google">
+                                </div>
+
+                                <div class="dps-input-wrap">
+                                    <div class="dps-input-icon-box dps-icon-blue"><i class="fa-solid fa-globe"></i></div>
+                                    <select id="cp-login-language" ng-model="languageSelection" ng-init="languageSelection='english'" class="dps-input dps-select">
+                                        <option value="english">English</option>
+                                        <option value="Vietnamese">Tiếng Việt</option>
+                                        <option value="French">Français</option>
+                                        <option value="German">Deutsch</option>
+                                        <option value="Spanish">Español</option>
+                                        <option value="Japanese">日本語</option>
+                                        <option value="Chinese">中文</option>
+                                        <option value="Portuguese">Português</option>
+                                        <option value="Russian">Русский</option>
+                                    </select>
+                                </div>
+
+                                <button type="button" ng-click="verifyLoginCredentials()" class="btn btn-login btn-submit-primary">
+                                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Đăng nhập
+                                </button>
+
+                                <div id="loginFailed" class="alert alert-danger" style="display:none; margin-top:14px; padding:10px 14px; border-radius:10px; font-size:13px; text-align:center; background:#fef2f2; border:1px solid #fecaca; color:#dc2626;">
+                                    <span>Đăng nhập thất bại: </span><strong ng-bind="errorMessage"></strong>
+                                </div>
+
+                                <img id="verifyingLogin" class="center-block" style="display:none; margin: 12px auto;" src="{% static 'baseTemplate/images/loading.gif' %}" alt="Verifying...">
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- FOOTER SECURITY -->
+                    <div class="right-footer-security">
+                        <div class="footer-security-guard">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Bảo mật 256-bit SSL · DPS Shield Engine</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="{% static 'baseTemplate/assets/js-core/jquery-core.min.js' %}"></script>
+    <script>window.jQuery || document.write('<script src="https://code.jquery.com/jquery-2.2.4.min.js"><\\/script>')</script>
+    <script src="https://code.angularjs.org/1.6.5/angular.min.js"></script>
+    <script src="https://code.angularjs.org/1.6.5/angular-route.min.js"></script>
+    <script src="{% static 'loginSystem/login-system.js' %}"></script>
+
+    <script>
+        // Tab switching logic
+        document.addEventListener("DOMContentLoaded", function() {
+            var tabBtns = document.querySelectorAll('.dps-mega-tab-btn');
+            tabBtns.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var tabId = btn.getAttribute('data-tab');
+                    document.querySelectorAll('.dps-tab-pane').forEach(function(p) {
+                        p.classList.remove('active');
+                    });
+                    var target = document.getElementById('tab-' + tabId);
+                    if (target) {
+                        target.classList.add('active');
+                    }
+                    tabBtns.forEach(function(b) {
+                        b.classList.remove('active');
+                    });
+                    btn.classList.add('active');
+                });
+            });
+
+            // Password view toggle
+            var passInput = document.getElementById('password');
+            var eyeBtn = document.getElementById('dpsPassToggle');
+            if (passInput && eyeBtn) {
+                eyeBtn.addEventListener('click', function() {
+                    var isPass = passInput.getAttribute('type') === 'password';
+                    passInput.setAttribute('type', isPass ? 'text' : 'password');
+                    eyeBtn.innerHTML = isPass ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
