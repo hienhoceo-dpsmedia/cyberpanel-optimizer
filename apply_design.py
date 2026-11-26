@@ -4,8 +4,11 @@ import re
 import time
 import urllib.request
 import shutil
+import subprocess
 
-REPO_RAW_BASE = "https://raw.githubusercontent.com/hienhoceo-dpsmedia/cyberpanel-optimizer/main"
+REPO_GIT_URL = "https://github.com/hienhoceo-dpsmedia/cyberpanel-optimizer.git"
+REPO_RAW_ROOT = "https://raw.githubusercontent.com/hienhoceo-dpsmedia/cyberpanel-optimizer"
+_RESOLVED_REF = None
 
 BASE_WP_MENU_SNIPPET = """        <a href="/base/dps-wp-installer" class="menu-item dps-wp-installer-link">
             <div class="icon-wrapper"><i class="fab fa-wordpress"></i></div>
@@ -56,9 +59,50 @@ TITLE_CLEANER_JS = """
 """
 
 
+def resolve_repo_ref():
+    """Resolve current main commit SHA to bypass raw.githubusercontent.com 300s CDN cache."""
+    global _RESOLVED_REF
+    if _RESOLVED_REF:
+        return _RESOLVED_REF
+
+    try:
+        out = subprocess.check_output(
+            ['git', 'ls-remote', REPO_GIT_URL, 'refs/heads/main'],
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+            text=True,
+        ).strip()
+        sha = out.split()[0] if out else ''
+        if re.fullmatch(r'[0-9a-f]{40}', sha):
+            _RESOLVED_REF = sha
+            return _RESOLVED_REF
+    except Exception:
+        pass
+
+    try:
+        req = urllib.request.Request(
+            'https://api.github.com/repos/hienhoceo-dpsmedia/cyberpanel-optimizer/commits/main',
+            headers={
+                'User-Agent': 'Mozilla/5.0',
+                'Accept': 'application/vnd.github.sha',
+            },
+        )
+        with urllib.request.urlopen(req, timeout=5) as response:
+            sha = response.read().decode('utf-8').strip()
+            if re.fullmatch(r'[0-9a-f]{40}', sha):
+                _RESOLVED_REF = sha
+                return _RESOLVED_REF
+    except Exception:
+        pass
+
+    _RESOLVED_REF = 'main'
+    return _RESOLVED_REF
+
+
 def fetch_repo_file(filename):
-    """Fetch latest file from GitHub repo with fallback to local working copy."""
-    url = f"{REPO_RAW_BASE}/{filename}?v={int(time.time())}"
+    """Fetch latest file from GitHub repo (by SHA) with fallback to local working copy."""
+    ref = resolve_repo_ref()
+    url = f"{REPO_RAW_ROOT}/{ref}/{filename}"
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=10) as response:
