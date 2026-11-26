@@ -347,6 +347,43 @@ class ApplyDesignPatchTests(unittest.TestCase):
         self.assertIn('#sidebar a[href*="ListWPSites"]', css)
         self.assertIn("#tab-ssh-logs", css)
 
+    def test_default_page_is_dps_branded_with_zero_cyberpanel_links(self):
+        default_html = (ROOT / "default_page.html").read_text(encoding="utf-8")
+        self.assertIn("<!-- DPS-DEFAULT-LANDING-PAGE -->", default_html)
+        self.assertIn("DPS.MEDIA", default_html)
+        self.assertIn("https://dps.media/", default_html)
+        self.assertNotIn("cyberpanel", default_html.lower())
+
+        stock_cp_html = (REF / "index.html").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            stock_dir = root / "h266"
+            stock_dir.mkdir()
+            (stock_dir / "index.html").write_text(stock_cp_html, encoding="utf-8")
+
+            custom_dir = root / "client_site"
+            custom_dir.mkdir()
+            (custom_dir / "index.html").write_text("<html><body><h1>My Client Site</h1></body></html>", encoding="utf-8")
+
+            wp_dir = root / "wp_site"
+            wp_dir.mkdir()
+            (wp_dir / "index.html").write_text(stock_cp_html, encoding="utf-8")
+            (wp_dir / "index.php").write_text("<?php // wp", encoding="utf-8")
+
+            updated = apply_design.update_unmodified_default_sites(
+                default_html, [str(stock_dir), str(custom_dir), str(wp_dir)]
+            )
+            self.assertEqual(len(updated), 1)
+            self.assertEqual((stock_dir / "index.html").read_text(encoding="utf-8"), default_html)
+            self.assertIn("My Client Site", (custom_dir / "index.html").read_text(encoding="utf-8"))
+            self.assertIn("CyberPanel Installed", (wp_dir / "index.html").read_text(encoding="utf-8"))
+
+            # Idempotent on second run
+            updated_again = apply_design.update_unmodified_default_sites(
+                default_html, [str(stock_dir), str(custom_dir), str(wp_dir)]
+            )
+            self.assertEqual(updated_again, [])
+
 
 if __name__ == "__main__":
     unittest.main()

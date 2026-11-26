@@ -301,6 +301,61 @@ def apply_patch_to_file(path, patch_fn):
         return False
 
 
+def is_unmodified_default_index(html):
+    """Return True only for untouched CyberPanel/generic/DPS placeholder pages."""
+    text = html or ''
+    if '<!-- DPS-DEFAULT-LANDING-PAGE -->' in text:
+        return True
+    if 'class="server-message"' in text and 'CyberPanel Installed' in text:
+        return True
+    if '<title>Website Under Construction</title>' in text and 'public_html directory' in text:
+        return True
+    return False
+
+
+def should_replace_default_index(site_dir, existing_html):
+    """Only replace index.html when no live PHP/WP app exists and index.html is a known placeholder."""
+    if not site_dir or not os.path.isdir(site_dir):
+        return False
+    for live_marker in ('index.php', 'wp-config.php'):
+        if os.path.exists(os.path.join(site_dir, live_marker)):
+            return False
+    return is_unmodified_default_index(existing_html)
+
+
+def update_unmodified_default_sites(default_html, candidate_dirs):
+    """Overwrite untouched default placeholder index.html files across site document roots."""
+    updated_paths = []
+    seen = set()
+    for raw_dir in candidate_dirs:
+        if not raw_dir:
+            continue
+        site_dir = os.path.normpath(raw_dir)
+        if site_dir in seen:
+            continue
+        seen.add(site_dir)
+        index_path = os.path.join(site_dir, 'index.html')
+        if not os.path.isfile(index_path):
+            continue
+        try:
+            with open(index_path, 'r', encoding='utf-8', errors='replace') as f:
+                current = f.read()
+            if current == default_html:
+                continue
+            if not should_replace_default_index(site_dir, current):
+                continue
+            st = os.stat(index_path)
+            with open(index_path, 'w', encoding='utf-8') as f:
+                f.write(default_html)
+            os.chmod(index_path, 0o644)
+            if hasattr(os, 'geteuid') and os.geteuid() == 0:
+                os.chown(index_path, st.st_uid, st.st_gid)
+            updated_paths.append(index_path)
+        except Exception as e:
+            print(f"  -> Notice updating {index_path}: {e}")
+    return updated_paths
+
+
 def main():
     print("==========================================")
     print("  DPS.MEDIA CyberPanel Design & Fix Tool  ")
@@ -456,11 +511,13 @@ def main():
         lambda c: patch_file_manager_content(c, '<title>{% trans "File Manager" %} - DPS Portal</title>'),
     )
 
-    # 7. Remove Default Landing Pages & Templates
+    # 7. Branded DPS.MEDIA Default Landing Pages & Templates
     default_html_dir = '/usr/local/lsws/DEFAULT/html'
     template_index_path = '/usr/local/CyberCP/index.html'
-    if os.path.exists(default_html_dir) or os.path.exists(template_index_path):
-        print("[7/8] Overwriting default landing pages and templates...")
+    default_page_html = fetch_repo_file('default_page.html')
+
+    if default_page_html.strip():
+        print("[7/8] Applying DPS.MEDIA default landing pages...")
         if os.path.exists(default_html_dir):
             try:
                 index_php = os.path.join(default_html_dir, 'index.php')
@@ -470,37 +527,37 @@ def main():
                     os.remove(index_php)
                     print("  -> Removed default index.php")
                 with open(index_html, 'w', encoding='utf-8') as f:
-                    f.write('<html><head><title>Not Found</title></head><body><h1>404 Not Found</h1></body></html>\n')
-                print("  -> Generic index.html written in default OLS directory")
+                    f.write(default_page_html)
+                print("  -> Branded DPS index.html written in default OLS directory")
             except Exception as e:
                 print(f"  -> Error overwriting OLS landing page: {e}")
 
         if os.path.exists(template_index_path):
             try:
                 backup_file_once(template_index_path)
-                generic_template = """<!DOCTYPE html>
-<html>
-<head>
-    <title>Website Under Construction</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-align: center; padding: 150px; background-color: #f7f9fb; color: #202938; }
-        h1 { font-size: 50px; font-weight: 300; margin-bottom: 10px; }
-        p { font-size: 20px; color: #6b7783; margin-top: 0; }
-    </style>
-</head>
-<body>
-    <h1>Website Under Construction</h1>
-    <p>Please upload your website files to the public_html directory.</p>
-</body>
-</html>
-"""
                 with open(template_index_path, 'w', encoding='utf-8') as f:
-                    f.write(generic_template)
-                print("  -> Overwrote default CyberPanel website template index.html")
+                    f.write(default_page_html)
+                print("  -> Overwrote CyberPanel website template index.html with DPS design")
             except Exception as e:
                 print(f"  -> Error overwriting default template index.html: {e}")
+
+        candidate_dirs = []
+        try:
+            import glob
+            candidate_dirs.extend(glob.glob('/home/*/public_html'))
+            from websiteFunctions.models import ChildDomains, Websites
+            for site in Websites.objects.all():
+                candidate_dirs.append(f'/home/{site.domain}/public_html')
+            for child in ChildDomains.objects.all():
+                if child.path:
+                    candidate_dirs.append(child.path)
+        except Exception as e:
+            print(f"  -> Notice collecting site directories: {e}")
+
+        replaced = update_unmodified_default_sites(default_page_html, candidate_dirs)
+        print(f"  -> Updated {len(replaced)} unmodified existing site placeholder page(s).")
     else:
-        print("  -> Default landing pages not found (skipping).")
+        print("[7/8] Warning: default_page.html content is empty, skipping landing pages.")
 
     # 8. Restart CyberPanel Service
     print("[8/8] Restarting CyberPanel Service (lscpd)...")
