@@ -110,13 +110,24 @@ html.cp-evergreen:root[data-color-scheme] {
     display: none !important;
 }
 
-/* Hide WordPress menu item (redirects to /websites/pricing upsell) */
+/* Hide WordPress upsell menu item (redirects to /websites/pricing), keep custom WP Quick Install */
 #sidebar a[href*="ListWPSites"],
 #sidebar a[href*="/websites/pricing"],
 #sidebar a[href*="pricing"],
-#sidebar a.menu-item:has(i.fa-wordpress),
-#sidebar a.menu-item:has(i.fab.fa-wordpress) {
+#sidebar a.menu-item:not(.dps-wp-installer-link):has(i.fa-wordpress),
+#sidebar a.menu-item:not(.dps-wp-installer-link):has(i.fab.fa-wordpress) {
     display: none !important;
+}
+
+.dps-wp-btn {
+    border-color: #32b561 !important;
+    color: #1e8a40 !important;
+}
+
+.dps-wp-btn:hover {
+    background-color: #32b561 !important;
+    border-color: #32b561 !important;
+    color: #ffffff !important;
 }
 
 /* Hide Recent SSH Logs tab & upsell panel in Activity Board */

@@ -1,0 +1,572 @@
+{% extends "baseTemplate/index.html" %}
+{% load i18n %}
+{% load static %}
+{% block title %}WP Quick Install - DPS Portal{% endblock %}
+
+{% block content %}
+<style>
+    .dps-wp-wrap {
+        max-width: 920px;
+        margin: 24px auto;
+        padding: 0 18px 40px;
+    }
+    .dps-wp-hero {
+        background: linear-gradient(135deg, #151577 0%, #1e2a94 60%, #1e8a40 100%);
+        color: #ffffff;
+        border-radius: 14px;
+        padding: 26px 30px;
+        margin-bottom: 22px;
+        box-shadow: 0 10px 28px rgba(21, 21, 119, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+    .dps-wp-hero h2 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffffff !important;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .dps-wp-hero p {
+        margin: 0;
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.88);
+    }
+    .dps-wp-badge {
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #ffffff;
+        white-space: nowrap;
+    }
+    .dps-wp-card {
+        background: #ffffff;
+        border: 1px solid #e1e8e3;
+        border-radius: 14px;
+        padding: 26px 28px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .dps-wp-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+    .dps-wp-field {
+        margin-bottom: 16px;
+    }
+    .dps-wp-field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #151577;
+        margin-bottom: 6px;
+    }
+    .dps-wp-hint {
+        font-size: 11.5px;
+        color: #64748b;
+        margin-top: 5px;
+    }
+    .dps-wp-meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 18px;
+        font-size: 12.5px;
+        color: #334155;
+    }
+    .dps-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 16px;
+        font-size: 11.5px;
+        font-weight: 600;
+    }
+    .dps-pill-navy { background: #eef1fc; color: #151577; }
+    .dps-pill-green { background: #e8f6ed; color: #166534; }
+    .dps-pill-warn { background: #fef3c7; color: #92400e; }
+    .dps-pass-row {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+    }
+    .dps-pass-row input {
+        flex: 1;
+    }
+    .dps-wp-options {
+        background: #f7f9fb;
+        border: 1px solid #e1e8e3;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 8px 0 20px;
+    }
+    .dps-wp-options label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        color: #202938;
+        font-size: 13px;
+        margin-bottom: 8px;
+        cursor: pointer;
+    }
+    .dps-wp-options label:last-child {
+        margin-bottom: 0;
+    }
+    .dps-btn-install {
+        width: 100%;
+        height: 46px;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        background: linear-gradient(135deg, #2bb656 0%, #1e8a40 100%) !important;
+        border: none !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+    }
+    .dps-btn-install:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+    }
+    .dps-progress-box {
+        display: none;
+        margin-top: 18px;
+        padding: 18px;
+        border-radius: 12px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+    }
+    .dps-progress-track {
+        height: 12px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 10px 0;
+    }
+    .dps-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #151577 0%, #32b561 100%);
+        transition: width 0.35s ease;
+    }
+    .dps-result-box {
+        display: none;
+        margin-top: 18px;
+        padding: 20px;
+        border-radius: 12px;
+        background: #f0fdf4;
+        border: 1px solid #86efac;
+        color: #14532d;
+    }
+    .dps-result-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 16px;
+        margin: 12px 0 16px;
+        font-size: 13px;
+    }
+    .dps-error-box {
+        display: none;
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        font-size: 13px;
+    }
+    @media (max-width: 768px) {
+        .dps-wp-grid, .dps-result-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="dps-wp-wrap">
+    <div class="dps-wp-hero">
+        <div>
+            <h2><i class="fab fa-wordpress"></i> WP Quick Install (WP-CLI)</h2>
+            <p>Tạo MySQL Database tự động và cài đặt WordPress gốc từ wordpress.org qua WP-CLI.</p>
+        </div>
+        <span class="dps-wp-badge"><i class="fas fa-terminal"></i> DPS WP-CLI Automation</span>
+    </div>
+
+    {% if not websiteList %}
+    <div class="dps-wp-card">
+        <div class="alert alert-info" style="margin-bottom: 14px;">
+            Chưa có website nào thuộc quyền tài khoản của bạn. Hãy tạo Website trước rồi quay lại đây cài WordPress.
+        </div>
+        <a href="{% url 'createWebsite' %}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Tạo Website Mới
+        </a>
+    </div>
+    {% else %}
+    <div class="dps-wp-card">
+        <form id="dpsWpInstallForm" onsubmit="return false;">
+            <div class="dps-wp-grid">
+                <div class="dps-wp-field">
+                    <label for="dpsWpDomain">Website / Domain mục tiêu</label>
+                    <select id="dpsWpDomain" class="form-control">
+                        {% for dom in websiteList %}
+                        <option value="{{ dom }}" {% if dom == selectedDomain %}selected{% endif %}>{{ dom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="dps-wp-field">
+                    <label for="dpsWpSubPath">Thư mục cài đặt (tùy chọn)</label>
+                    <input type="text" id="dpsWpSubPath" class="form-control" placeholder="Để trống nếu cài ở thư mục gốc (/)">
+                    <div class="dps-wp-hint">Ví dụ nhập <code>blog</code> để cài tại <code>domain.com/blog</code>.</div>
+                </div>
+            </div>
+
+            <div class="dps-wp-meta-bar" id="dpsSiteMetaBar">
+                <span class="dps-pill dps-pill-navy" id="metaPhpPill"><i class="fas fa-code"></i> PHP: --</span>
+                <span class="dps-pill dps-pill-green" id="metaSslPill"><i class="fas fa-lock"></i> SSL: --</span>
+                <span class="dps-pill dps-pill-warn" id="metaWpWarn" style="display:none;"><i class="fas fa-triangle-exclamation"></i> Thư mục gốc đã có wp-config.php</span>
+                <span style="margin-left:auto;font-family:monospace;" id="metaPreviewUrl"></span>
+            </div>
+
+            <div class="dps-wp-grid">
+                <div class="dps-wp-field">
+                    <label for="dpsWpTitle">Tiêu đề Website (Site Title)</label>
+                    <input type="text" id="dpsWpTitle" class="form-control" value="WordPress Website" required>
+                    <div class="dps-wp-hint">Tránh các ký tự đặc biệt như &amp;, :, dấu nháy đơn trong tiêu đề lúc khởi tạo.</div>
+                </div>
+
+                <div class="dps-wp-field">
+                    <label for="dpsWpLocale">Ngôn ngữ WordPress</label>
+                    <select id="dpsWpLocale" class="form-control">
+                        <option value="vi">Tiếng Việt (vi)</option>
+                        <option value="en_US">English (en_US)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="dps-wp-grid">
+                <div class="dps-wp-field">
+                    <label for="dpsWpAdminUser">Tài khoản Admin WP</label>
+                    <input type="text" id="dpsWpAdminUser" class="form-control" placeholder="vd: dpsadmin" value="dpsadmin" required>
+                </div>
+
+                <div class="dps-wp-field">
+                    <label for="dpsWpAdminEmail">Email Admin</label>
+                    <input type="email" id="dpsWpAdminEmail" class="form-control" value="{{ defaultEmail }}" required>
+                </div>
+            </div>
+
+            <div class="dps-wp-grid">
+                <div class="dps-wp-field">
+                    <label for="dpsWpPassword">Mật khẩu Admin WP</label>
+                    <div class="dps-pass-row">
+                        <input type="password" id="dpsWpPassword" class="form-control" placeholder="Tối thiểu 8 ký tự" required>
+                        <button type="button" id="dpsTogglePwdBtn" class="btn btn-default" title="Hiện/Ẩn mật khẩu">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button type="button" id="dpsGenPwdBtn" class="btn btn-info" title="Tạo mật khẩu ngẫu nhiên">
+                            <i class="fas fa-wand-magic-sparkles"></i> Tạo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dps-wp-field">
+                    <label for="dpsWpScheme">Giao thức URL trang web</label>
+                    <select id="dpsWpScheme" class="form-control">
+                        <option value="https">HTTPS (khuyên dùng nếu đã bật SSL)</option>
+                        <option value="http">HTTP</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="dps-wp-options">
+                <label>
+                    <input type="checkbox" id="dpsOptPermalinks" checked>
+                    Cấu hình đường dẫn tĩnh đẹp (<code>/%postname%/</code>) và nạp chuẩn <code>.htaccess</code> cho OpenLiteSpeed
+                </label>
+                <label>
+                    <input type="checkbox" id="dpsOptLSCache" checked>
+                    Tự động cài đặt &amp; kích hoạt plugin <strong>LiteSpeed Cache</strong> (từ wordpress.org)
+                </label>
+                <label>
+                    <input type="checkbox" id="dpsOptCleanIndex" checked>
+                    Tự động xóa file chờ <code>index.html</code> mặc định (chỉ xóa khi thư mục không chứa file khác)
+                </label>
+            </div>
+
+            <button type="button" id="dpsWpSubmitBtn" class="dps-btn-install">
+                <i class="fas fa-rocket"></i> Bắt Đầu Cài Đặt WordPress
+            </button>
+        </form>
+
+        <div class="dps-progress-box" id="dpsProgressBox">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#151577;">
+                <span id="dpsProgressStep">Đang khởi tạo...</span>
+                <span id="dpsProgressPct">0%</span>
+            </div>
+            <div class="dps-progress-track">
+                <div class="dps-progress-fill" id="dpsProgressFill"></div>
+            </div>
+        </div>
+
+        <div class="dps-error-box" id="dpsErrorBox"></div>
+
+        <div class="dps-result-box" id="dpsResultBox">
+            <h4 style="margin:0 0 8px;font-weight:700;color:#14532d;">
+                <i class="fas fa-circle-check"></i> Cài đặt WordPress thành công!
+            </h4>
+            <div class="dps-result-grid" id="dpsResultDetails"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a id="dpsResSiteBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+                    <i class="fas fa-globe"></i> Mở Trang Chủ
+                </a>
+                <a id="dpsResAdminBtn" href="#" target="_blank" rel="noopener" class="btn btn-success">
+                    <i class="fas fa-right-to-bracket"></i> Vào WP Admin
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script id="dpsSitesMetaData" type="application/json">{{ sitesMetaJson|safe }}</script>
+<script>
+(function () {
+    var metaEl = document.getElementById('dpsSitesMetaData');
+    var sitesMeta = {};
+    try {
+        sitesMeta = JSON.parse(metaEl ? metaEl.textContent : '{}') || {};
+    } catch (e) {
+        sitesMeta = {};
+    }
+
+    var domainSel = document.getElementById('dpsWpDomain');
+    if (!domainSel) { return; }
+
+    var subPathIn = document.getElementById('dpsWpSubPath');
+    var schemeSel = document.getElementById('dpsWpScheme');
+    var emailIn = document.getElementById('dpsWpAdminEmail');
+    var pwdIn = document.getElementById('dpsWpPassword');
+    var togglePwdBtn = document.getElementById('dpsTogglePwdBtn');
+    var genPwdBtn = document.getElementById('dpsGenPwdBtn');
+    var submitBtn = document.getElementById('dpsWpSubmitBtn');
+
+    function getCookie(name) {
+        var cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            var cookies = document.cookie.split(';');
+            for (var i = 0; i < cookies.length; i++) {
+                var cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function updateMetaPreview() {
+        var dom = domainSel.value;
+        var info = sitesMeta[dom] || {};
+        var phpPill = document.getElementById('metaPhpPill');
+        var sslPill = document.getElementById('metaSslPill');
+        var wpWarn = document.getElementById('metaWpWarn');
+        var previewUrl = document.getElementById('metaPreviewUrl');
+
+        phpPill.innerHTML = '<i class="fas fa-code"></i> ' + (info.php || 'PHP');
+        if (info.ssl === 1) {
+            sslPill.className = 'dps-pill dps-pill-green';
+            sslPill.innerHTML = '<i class="fas fa-lock"></i> SSL Active';
+            schemeSel.value = 'https';
+        } else {
+            sslPill.className = 'dps-pill dps-pill-warn';
+            sslPill.innerHTML = '<i class="fas fa-lock-open"></i> No SSL';
+            schemeSel.value = 'http';
+        }
+
+        if (info.email && !emailIn.dataset.touched) {
+            emailIn.value = info.email;
+        }
+        var cleanSub = (subPathIn.value || '').trim().replace(/^\/+|\/+$/g, '');
+        wpWarn.style.display = (info.wpInstalled && !cleanSub) ? 'inline-flex' : 'none';
+        previewUrl.textContent = schemeSel.value + '://' + dom + (cleanSub ? '/' + cleanSub : '');
+    }
+
+    function generatePassword(len) {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#%*_-';
+        var bytes = new Uint32Array(len);
+        window.crypto.getRandomValues(bytes);
+        var res = '';
+        for (var i = 0; i < len; i++) {
+            res += chars[bytes[i] % chars.length];
+        }
+        return res;
+    }
+
+    emailIn.addEventListener('input', function () { emailIn.dataset.touched = '1'; });
+    domainSel.addEventListener('change', updateMetaPreview);
+    subPathIn.addEventListener('input', updateMetaPreview);
+    schemeSel.addEventListener('change', function () {
+        var dom = domainSel.value;
+        var cleanSub = (subPathIn.value || '').trim().replace(/^\/+|\/+$/g, '');
+        document.getElementById('metaPreviewUrl').textContent =
+            schemeSel.value + '://' + dom + (cleanSub ? '/' + cleanSub : '');
+    });
+
+    togglePwdBtn.addEventListener('click', function () {
+        var isPwd = pwdIn.type === 'password';
+        pwdIn.type = isPwd ? 'text' : 'password';
+        togglePwdBtn.innerHTML = isPwd ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+    });
+
+    genPwdBtn.addEventListener('click', function () {
+        pwdIn.value = generatePassword(16);
+        pwdIn.type = 'text';
+        togglePwdBtn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+    });
+
+    if (!pwdIn.value) {
+        pwdIn.value = generatePassword(16);
+    }
+    updateMetaPreview();
+
+    var progressBox = document.getElementById('dpsProgressBox');
+    var progressStep = document.getElementById('dpsProgressStep');
+    var progressPct = document.getElementById('dpsProgressPct');
+    var progressFill = document.getElementById('dpsProgressFill');
+    var errorBox = document.getElementById('dpsErrorBox');
+    var resultBox = document.getElementById('dpsResultBox');
+    var resultDetails = document.getElementById('dpsResultDetails');
+
+    function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.style.display = 'block';
+        submitBtn.disabled = false;
+    }
+
+    function escapeHtml(text) {
+        var div = document.createElement('div');
+        div.textContent = text == null ? '' : String(text);
+        return div.innerHTML;
+    }
+
+    function pollStatus(statusFile) {
+        fetch('/base/dps-wp-install-status', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify({ statusFile: statusFile })
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            var pct = Number(data.progress || 0);
+            progressPct.textContent = pct + '%';
+            progressFill.style.width = pct + '%';
+            progressStep.textContent = data.step || 'Đang xử lý...';
+
+            if (data.status === 'done' && data.result) {
+                var res = data.result;
+                resultDetails.innerHTML =
+                    '<div><strong>Website:</strong> <code>' + escapeHtml(res.siteUrl) + '</code></div>' +
+                    '<div><strong>WP Admin URL:</strong> <code>' + escapeHtml(res.adminUrl) + '</code></div>' +
+                    '<div><strong>Admin User:</strong> <code>' + escapeHtml(res.adminUser) + '</code></div>' +
+                    '<div><strong>Database:</strong> <code>' + escapeHtml(res.dbName) + '</code></div>' +
+                    '<div><strong>DB User:</strong> <code>' + escapeHtml(res.dbUser) + '</code></div>' +
+                    '<div><strong>Thư mục cài đặt:</strong> <code>' + escapeHtml(res.installDir) + '</code></div>';
+                document.getElementById('dpsResSiteBtn').href = res.siteUrl;
+                document.getElementById('dpsResAdminBtn').href = res.adminUrl;
+                resultBox.style.display = 'block';
+                submitBtn.disabled = false;
+                return;
+            }
+            if (data.status === 'error' || data.abort === 1) {
+                showError(data.error_message || 'Cài đặt thất bại.');
+                return;
+            }
+            setTimeout(function () { pollStatus(statusFile); }, 1500);
+        })
+        .catch(function (err) {
+            showError('Lỗi kết nối trạng thái: ' + err);
+        });
+    }
+
+    submitBtn.addEventListener('click', function () {
+        errorBox.style.display = 'none';
+        resultBox.style.display = 'none';
+
+        var payload = {
+            domain: domainSel.value,
+            subPath: subPathIn.value.trim(),
+            blogTitle: document.getElementById('dpsWpTitle').value.trim(),
+            adminUser: document.getElementById('dpsWpAdminUser').value.trim(),
+            passwordByPass: pwdIn.value,
+            adminEmail: emailIn.value.trim(),
+            locale: document.getElementById('dpsWpLocale').value,
+            useHttps: schemeSel.value === 'https',
+            setupPermalinks: document.getElementById('dpsOptPermalinks').checked,
+            installLSCache: document.getElementById('dpsOptLSCache').checked,
+            removePlaceholder: document.getElementById('dpsOptCleanIndex').checked
+        };
+
+        if (!payload.blogTitle || !payload.adminUser || !payload.passwordByPass || !payload.adminEmail) {
+            showError('Vui lòng điền đầy đủ Tiêu đề, Tài khoản Admin, Mật khẩu và Email.');
+            return;
+        }
+        if (/[`$;&()[\]{}:<>']/.test(payload.blogTitle)) {
+            showError('Tiêu đề Website chứa ký tự không được CyberPanel Middleware cho phép (` $ & ( ) [ ] { } ; : \' < >). Vui lòng bỏ các ký tự này.');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        progressBox.style.display = 'block';
+        progressPct.textContent = '5%';
+        progressFill.style.width = '5%';
+        progressStep.textContent = 'Đang gửi yêu cầu cài đặt...';
+
+        fetch('/base/dps-wp-install-run', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            if (data.status === 1 && data.statusFile) {
+                pollStatus(data.statusFile);
+            } else {
+                progressBox.style.display = 'none';
+                showError(data.error_message || data.errorMessage || 'Không thể khởi chạy trình cài đặt.');
+            }
+        })
+        .catch(function (err) {
+            progressBox.style.display = 'none';
+            showError('Lỗi gửi yêu cầu: ' + err);
+        });
+    });
+})();
+</script>
+{% endblock %}
