@@ -305,7 +305,7 @@ class ApplyDesignPatchTests(unittest.TestCase):
         self.assertTrue(changed)
         self.assertNotIn("{% url 'ListWPSites' %}", idx_patched)
         self.assertIn('/base/dps-wp-installer" class="menu-item dps-wp-installer-link"', idx_patched)
-        self.assertIn("{l:'WP Quick Install', h:'/base/dps-wp-installer'", idx_patched)
+        self.assertIn("{l:'WP Quick Install by DPS.MEDIA', h:'/base/dps-wp-installer'", idx_patched)
         _, changed_again = apply_design.patch_index_template_content(idx_patched)
         self.assertFalse(changed_again)
 

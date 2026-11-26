@@ -13,10 +13,10 @@ BASE_WP_MENU_SNIPPET = """        <a href="/base/dps-wp-installer" class="menu-i
         </a>
 """
 
-SITE_WORKSPACE_WP_TILE = """                <a class="cp-tile dps-wp-tile" href="/base/dps-wp-installer?domain={{ domain }}"><span class="cp-tile-ic"><i class="fab fa-wordpress"></i></span><span><div class="cp-tile-title">Install WordPress</div><div class="cp-tile-sub">WP-CLI Quick Installer</div></span></a>
+SITE_WORKSPACE_WP_TILE = """                <a class="cp-tile dps-wp-tile" href="/base/dps-wp-installer?domain={{ domain }}"><span class="cp-tile-ic"><i class="fab fa-wordpress"></i></span><span><div class="cp-tile-title">Install WordPress</div><div class="cp-tile-sub">WP Quick Install by DPS.MEDIA</div></span></a>
 """
 
-LIST_WEBSITES_WP_BTN = """                                <a href="/base/dps-wp-installer?domain={$ web.domain $}" class="btn btn-outline btn-sm dps-wp-btn" title="Install WordPress (WP-CLI)">
+LIST_WEBSITES_WP_BTN = """                                <a href="/base/dps-wp-installer?domain={$ web.domain $}" class="btn btn-outline btn-sm dps-wp-btn" title="WP Quick Install by DPS.MEDIA">
                                     <i class="fab fa-wordpress"></i> Install WP
                                 </a>
 """
@@ -122,12 +122,12 @@ def patch_index_template_content(content):
                 flags=re.DOTALL,
             )
 
-    # Update Command Palette entry from ListWPSites -> WP Quick Install
-    cmdk_wp_pattern = r"\{l:'{% trans \"WordPress Sites\" %}', h:'{% url \"ListWPSites\" %}',.*?\},"
+    # Update Command Palette entry from ListWPSites -> WP Quick Install by DPS.MEDIA
+    cmdk_wp_pattern = r"\{l:'(?:{% trans \"WordPress Sites\" %}|WP Quick Install)', h:'(?:{% url \"ListWPSites\" %}|/base/dps-wp-installer)',.*?\},"
     if re.search(cmdk_wp_pattern, updated):
         updated = re.sub(
             cmdk_wp_pattern,
-            "{l:'WP Quick Install', h:'/base/dps-wp-installer', i:'fab fa-wordpress', g:'{% trans \"Sites\" %}'},",
+            "{l:'WP Quick Install by DPS.MEDIA', h:'/base/dps-wp-installer', i:'fab fa-wordpress', g:'{% trans \"Sites\" %}'},",
             updated,
         )
 
@@ -152,7 +152,13 @@ def patch_homepage_template_content(content):
 
 
 def patch_site_workspace_content(content):
-    """Add Install WordPress (WP-CLI) tile to siteWorkspace.html Overview tab."""
+    """Add Install WordPress tile to siteWorkspace.html Overview tab."""
+    if '<div class="cp-tile-sub">WP-CLI Quick Installer</div>' in content:
+        updated = content.replace(
+            '<div class="cp-tile-sub">WP-CLI Quick Installer</div>',
+            '<div class="cp-tile-sub">WP Quick Install by DPS.MEDIA</div>',
+        )
+        return updated, True
     if '/base/dps-wp-installer' in content:
         return content, False
     anchor = '<div class="cp-tab-panel active" data-panel="overview">\n            <div class="cp-tile-grid">'
@@ -169,19 +175,24 @@ def patch_site_workspace_content(content):
 
 def patch_website_settings_content(content):
     """Point Quick App Installer WordPress card in website.html to DPS WP Quick Installer."""
-    if '/base/dps-wp-installer' in content:
-        return content, False
     updated = content
     old_href = 'href="{$ wordPressInstallURL $}" class="app-card wordpress"'
     new_href = 'href="/base/dps-wp-installer?domain={{ domain }}" class="app-card wordpress dps-wp-card"'
     if old_href in updated:
         updated = updated.replace(old_href, new_href, 1)
-        updated = updated.replace(
-            '{% trans "The world\'s most popular CMS with CyberEdge Cache installed by default" %}',
-            'Cài đặt WordPress nhanh với WP-CLI &amp; tự động tạo MySQL Database',
-            1,
-        )
-        updated = updated.replace('<span class="feature-tag">CyberEdge</span>', '<span class="feature-tag">WP-CLI</span>', 1)
+    updated = updated.replace(
+        '{% trans "The world\'s most popular CMS with CyberEdge Cache installed by default" %}',
+        'WP Quick Install by DPS.MEDIA — Cài đặt WordPress &amp; tự động tạo MySQL Database',
+        1,
+    )
+    updated = updated.replace(
+        'Cài đặt WordPress nhanh với WP-CLI &amp; tự động tạo MySQL Database',
+        'WP Quick Install by DPS.MEDIA — Cài đặt WordPress &amp; tự động tạo MySQL Database',
+        1,
+    )
+    if 'href="/base/dps-wp-installer?domain={{ domain }}" class="app-card wordpress dps-wp-card"' in updated:
+        updated = updated.replace('<span class="feature-tag">CyberEdge</span>', '<span class="feature-tag">DPS.MEDIA</span>', 1)
+        updated = updated.replace('<span class="feature-tag">WP-CLI</span>', '<span class="feature-tag">DPS.MEDIA</span>', 1)
     if '</head>' in updated and 'cleanTitle' not in updated:
         updated = updated.replace('</head>', TITLE_CLEANER_JS)
     return updated, (updated != content)
@@ -189,6 +200,12 @@ def patch_website_settings_content(content):
 
 def patch_list_websites_content(content):
     """Add Install WP quick action button on each site row in listWebsites.html."""
+    if 'title="Install WordPress (WP-CLI)"' in content:
+        updated = content.replace(
+            'title="Install WordPress (WP-CLI)"',
+            'title="WP Quick Install by DPS.MEDIA"',
+        )
+        return updated, True
     if '/base/dps-wp-installer' in content:
         return content, False
     settings_pattern = r'(<a\s+href="/websites/\{\$ web\.domain \$\}"\s+class="btn btn-outline btn-sm"[^>]*>\s*Settings\s*</a>\s*)'
